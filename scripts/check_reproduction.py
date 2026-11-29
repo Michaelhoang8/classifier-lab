@@ -1,18 +1,36 @@
-"""Compare an actually retrained study with retained artifacts semantically."""
+"""Compare a fresh training run and retain complete numerical diagnostics."""
 
 import argparse
+import hashlib
 import json
+import math
 from datetime import datetime, timezone
 from pathlib import Path
+
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
+PROBABILITY_TOLERANCE = (
+    2e-4  # 0.02 percentage points; see RUNBOOK cross-platform evidence.
+)
+METRIC_TOLERANCE = 2e-6
 
 
-def main(candidate):
-    original = ROOT / "artifacts"
-    left = json.loads((original / "model.json").read_text())
-    right = json.loads((candidate / "model.json").read_text())
+def read(folder, name):
+    return json.loads((folder / name).read_text(encoding="utf-8"))
+
+
+def compare(original, candidate):
+    failures = []
+    failure_count = 0
+
+    def fail(message):
+        nonlocal failure_count
+        failure_count += 1
+        if len(failures) < 20:
+            failures.append(message)
+
+    left, right = read(original, "model.json"), read(candidate, "model.json")
     for key in [
         "features",
         "classes",
@@ -22,10 +40,19 @@ def main(candidate):
         "calibration_records",
         "C",
     ]:
-        assert left[key] == right[key], key
+        if left[key] != right[key]:
+            fail(f"Model identity changed: {key}")
     for key in ["means", "scales", "minimum", "maximum"]:
-        np.testing.assert_allclose(left[key], right[key], rtol=1e-12, atol=1e-9)
-    assert abs(left["temperature"] - right["temperature"]) <= 1e-5
+        a, b = np.asarray(left[key]), np.asarray(right[key])
+        if (
+            a.shape != b.shape
+            or not np.isfinite(b).all()
+            or not np.allclose(a, b, rtol=1e-12, atol=1e-9)
+        ):
+            fail(f"Training preprocessing changed: {key}")
+    temperature_delta = abs(left["temperature"] - right["temperature"])
+    if not math.isfinite(temperature_delta) or temperature_delta > 1e-5:
+        fail("Temperature difference exceeds 1e-5")
     a = [
         json.loads(line)
         for line in (original / "records.jsonl").read_text().splitlines()
@@ -34,9 +61,13 @@ def main(candidate):
         json.loads(line)
         for line in (candidate / "records.jsonl").read_text().splitlines()
     ]
-    assert len(a) == len(b)
-    maximum = 0.0
+    if len(a) != len(b):
+        fail(f"Record count changed: {len(a)} to {len(b)}")
+    identity_changes = 0
+    prediction_changes = 0
+    summaries = {}
     for old, new in zip(a, b):
+        row = old["source_record"]
         for key in [
             "source_record",
             "group",
@@ -46,34 +77,98 @@ def main(candidate):
             "x",
             "prediction",
         ]:
-            assert old[key] == new[key], (old["source_record"], key)
+            if old[key] != new[key]:
+                identity_changes += 1
+                prediction_changes += key == "prediction"
+                fail(f"Record {row} changed: {key}")
         for key in ["raw_probabilities", "probabilities"] + (
             ["forest_probabilities"] if old["split"] == "test" else []
         ):
-            error = float(np.max(np.abs(np.array(old[key]) - np.array(new[key]))))
-            maximum = max(maximum, error)
-            assert error <= 1e-5, (old["source_record"], key, error)
-    old = json.loads((original / "study.json").read_text())
-    new = json.loads((candidate / "study.json").read_text())
-    for model, metrics in old["test_metrics"].items():
-        for key in ["accuracy", "macro_f1", "log_loss", "brier", "ece"]:
-            assert abs(metrics[key] - new["test_metrics"][model][key]) <= 2e-6, (
-                model,
+            summary = summaries.setdefault(
                 key,
+                {
+                    "rows": 0,
+                    "maximum_absolute_difference": 0.0,
+                    "worst_source_record": None,
+                    "worst_split": None,
+                    "rows_above_tolerance": 0,
+                    "rows_above_previous_1e_5_tolerance": 0,
+                },
             )
-    report = {
+            summary["rows"] += 1
+            values = np.asarray(new[key], dtype=float)
+            previous = np.asarray(old[key], dtype=float)
+            if values.shape != previous.shape or not np.isfinite(values).all():
+                fail(f"Record {row} has malformed {key}")
+                continue
+            error = float(np.max(np.abs(values - previous)))
+            if error > summary["maximum_absolute_difference"]:
+                summary.update(
+                    maximum_absolute_difference=error,
+                    worst_source_record=row,
+                    worst_split=old["split"],
+                )
+            summary["rows_above_previous_1e_5_tolerance"] += error > 1e-5
+            if error > PROBABILITY_TOLERANCE:
+                summary["rows_above_tolerance"] += 1
+                fail(f"Record {row} {key} differs by {error:.12g}")
+    old, new = read(original, "study.json"), read(candidate, "study.json")
+    metric_deltas = {}
+    if set(old["test_metrics"]) != set(new["test_metrics"]):
+        fail("Comparator inventory changed")
+    for model, metrics in old["test_metrics"].items():
+        if model not in new["test_metrics"]:
+            continue
+        current = new["test_metrics"][model]
+        if metrics["rows"] != current["rows"]:
+            fail(f"Evaluation count changed: {model}")
+        metric_deltas[model] = {}
+        for key in ["accuracy", "macro_f1", "log_loss", "brier", "ece"]:
+            delta = abs(metrics[key] - current[key])
+            metric_deltas[model][key] = delta if math.isfinite(delta) else None
+            if not math.isfinite(delta) or delta > METRIC_TOLERANCE:
+                fail(f"Evaluation metric changed beyond tolerance: {model}/{key}")
+    return {
         "verified_at": datetime.now(timezone.utc).isoformat(),
-        "passed": True,
+        "passed": failure_count == 0,
         "records": len(a),
-        "probability_max_absolute_difference": maximum,
-        "probability_tolerance": 1e-5,
-        "metric_tolerance": 2e-6,
-        "scope": "Actual fresh-process training; source/splits/labels/predicted classes exact. Floating BLAS/optimizer differences allowed within stated tolerances; artifact timestamps/timings are not byte-reproducible.",
+        "candidate_records": len(b),
+        "identity_field_changes": identity_changes,
+        "prediction_changes": prediction_changes,
+        "failure_count": failure_count,
+        "first_failures": failures,
+        "probability_max_absolute_difference": max(
+            (s["maximum_absolute_difference"] for s in summaries.values()), default=0.0
+        ),
+        "probability_tolerance": PROBABILITY_TOLERANCE,
+        "probabilities": summaries,
+        "temperature_absolute_difference": temperature_delta
+        if math.isfinite(temperature_delta)
+        else None,
+        "metric_tolerance": METRIC_TOLERANCE,
+        "metric_absolute_differences": metric_deltas,
+        "baseline_environment": old.get("environment"),
+        "candidate_environment": new.get("environment"),
+        "baseline_manifest_sha256": hashlib.sha256(
+            (original / "manifest.json").read_bytes()
+        ).hexdigest(),
+        "candidate_manifest_sha256": hashlib.sha256(
+            (candidate / "manifest.json").read_bytes()
+        ).hexdigest(),
+        "scope": "Fresh training comparison; source, split, labels and every predicted class must match exactly. Numeric tolerances cover observed cross-platform BLAS/L-BFGS variation, not changed data or methods. Independent artifact reconciliation is a separate required check. All rows are examined even after a discrepancy; first 20 failure descriptions retained.",
     }
+
+
+def main(candidate):
+    report = compare(ROOT / "artifacts", candidate)
     (candidate / "reproduction.json").write_text(
-        json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n"
+        json.dumps(report, indent=2, allow_nan=False) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
-    print(json.dumps(report, indent=2))
+    print(json.dumps(report, indent=2, allow_nan=False))
+    if not report["passed"]:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

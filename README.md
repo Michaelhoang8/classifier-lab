@@ -60,6 +60,7 @@ The study reports ten-bin confidence ECE, per-class metrics, risk/coverage and 3
 - [Model coefficients, scaler and training/calibration row IDs](artifacts/model.json), [complete study](artifacts/study.json), [all unique records and predictions](artifacts/records.jsonl), [artifact manifest](artifacts/manifest.json).
 - [Independent reconciliation](evidence/independent-reconciliation.json): SciPy's ARFF parser, NumPy grouping/scaling/softmax and sklearn metrics; **no project helper imported**. All 13,543 memberships and predictions agree.
 - [Fresh-process reproduction](evidence/reproduction.json): all probabilities reproduced exactly on the recorded local environment. CI allows small documented floating-point differences across platforms.
+- [Linux reproduction](evidence/linux-reproduction.json): all 13,543 classifications agree, with a maximum probability difference of 0.000110505; [independent Linux verification](evidence/linux-independent.json) reconciles the retrained artifact set. The [runbook](docs/RUNBOOK.md) explains the measured cross-platform tolerance.
 - [Actual browser review and saved report](evidence/browser-review.json), [screenshot provenance](evidence/screenshots.json), [independent boundary review](evidence/independent-review.json), [local validation](evidence/validation.json) and [file inventory](evidence/inventory.json).
 
 ```sh
@@ -71,6 +72,7 @@ python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements-training.txt
 .venv/Scripts/python scripts/verify_study.py
 .venv/Scripts/python scripts/test_verifier.py
+.venv/Scripts/python scripts/test_reproduction.py
 .venv/Scripts/python scripts/train.py --output runtime/reproduced
 .venv/Scripts/python scripts/check_reproduction.py runtime/reproduced
 ```

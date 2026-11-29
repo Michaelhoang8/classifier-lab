@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T19:33:47.451254+00:00",
+  "generated_at": "2026-11-29T19:45:28.951792+00:00",
   "scope": "Retained project sources, data, artifacts, documentation and evidence; excludes this inventory, ignored runtime/cache/venv and bytecode. Text is hashed after CRLF-to-LF normalization; publisher raw files and media retain exact bytes.",
   "files": [
     {
@@ -10,8 +10,8 @@
     },
     {
       "file": ".github/workflows/test.yml",
-      "bytes": 2146,
-      "sha256": "59447b484092a99f212a0752ffb9b508d6223ec68aba5b8bc167d83eec8f43ef",
+      "bytes": 2195,
+      "sha256": "a5be077a637f687bfc9702046dbdb78bf7b2e4d4d9ee2fee03f79330e5987620",
       "hash_mode": "canonical-lf"
     },
     {
@@ -112,8 +112,8 @@
     },
     {
       "file": "docs/RUNBOOK.md",
-      "bytes": 3902,
-      "sha256": "53bde090a5d6c24b6ee32eaff079a9d73dd78695834ecceb6d4462b663c4cf5a",
+      "bytes": 5285,
+      "sha256": "0f3bb84505f04f6f08f16934d01092342ac61d1e919626755c0102f48ae65fcc",
       "hash_mode": "canonical-lf"
     },
     {
@@ -189,6 +189,24 @@
       "hash_mode": "canonical-lf"
     },
     {
+      "file": "evidence/linux-independent.json",
+      "bytes": 1583,
+      "sha256": "0f2494d3e6ac6fc4e8cabefa15714a4892464b426fe00bcc4d555a3a962d736a",
+      "hash_mode": "canonical-lf"
+    },
+    {
+      "file": "evidence/linux-reproduction.json",
+      "bytes": 3078,
+      "sha256": "7a989898c94f69b4962b3a132b8c88a9aa75f42087c7afab70a3f664ce8eb9d4",
+      "hash_mode": "canonical-lf"
+    },
+    {
+      "file": "evidence/linux-run.json",
+      "bytes": 1240,
+      "sha256": "8e07f91972bb024b022ce93aa3421dd477cd4dc7bbeb44b3748d10a804ee5e8f",
+      "hash_mode": "canonical-lf"
+    },
+    {
       "file": "evidence/reproduction.json",
       "bytes": 419,
       "sha256": "1de668aa7acc75e01b51aca17bbb7fd19d462e9933bf0555beb3ff129e4f6048",
@@ -197,7 +215,7 @@
     {
       "file": "evidence/screenshots.json",
       "bytes": 3159,
-      "sha256": "440494110fc71e50b25e984227b39eb3bc1e510086495201241e54c68742ef83",
+      "sha256": "44e3b35b5d64ed26fe9cc0e1d313d4f17669daf83ddc3bbae539c839a7876eae",
       "hash_mode": "canonical-lf"
     },
     {
@@ -346,8 +364,8 @@
     },
     {
       "file": "README.md",
-      "bytes": 7543,
-      "sha256": "d379d046154e72b1f0ba4b706548de3b220a71e3cabdb133a12c849a041b7d94",
+      "bytes": 7923,
+      "sha256": "0c4839ad74a421299e34660b6e96df5fb3cc4ec8f1a388e3902034a479324d52",
       "hash_mode": "canonical-lf"
     },
     {
@@ -364,14 +382,20 @@
     },
     {
       "file": "scripts/check_reproduction.py",
-      "bytes": 2986,
-      "sha256": "78c0bd2c35579cc1921bac1204b1a1f441e0616dd2f942cf19f776ce7ac2e996",
+      "bytes": 6803,
+      "sha256": "50513cc2bb4225ba14270cc52a73f8ac3396f51ae1c7dcc7deb20645ed7a4d72",
       "hash_mode": "canonical-lf"
     },
     {
       "file": "scripts/finalize_evidence.py",
       "bytes": 4720,
       "sha256": "ea4dc07f4d06256836e65b0d008d7201a10ba6a0b94aee37f66f24426574245e",
+      "hash_mode": "canonical-lf"
+    },
+    {
+      "file": "scripts/test_reproduction.py",
+      "bytes": 2773,
+      "sha256": "e0629a7a513a4d7c866e701434f6764b03a0b1dd57e7cd620360b7c68afe3732",
       "hash_mode": "canonical-lf"
     },
     {

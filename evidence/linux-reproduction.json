@@ -1,0 +1,97 @@
+{
+  "verified_at": "2026-11-29T19:42:56.300666+00:00",
+  "passed": true,
+  "records": 13543,
+  "candidate_records": 13543,
+  "identity_field_changes": 0,
+  "prediction_changes": 0,
+  "failure_count": 0,
+  "first_failures": [],
+  "probability_max_absolute_difference": 0.00011050482114971505,
+  "probability_tolerance": 0.0002,
+  "probabilities": {
+    "raw_probabilities": {
+      "rows": 13543,
+      "maximum_absolute_difference": 0.00011050482114971505,
+      "worst_source_record": 3349,
+      "worst_split": "calibration",
+      "rows_above_tolerance": 0,
+      "rows_above_previous_1e_5_tolerance": 11
+    },
+    "probabilities": {
+      "rows": 13543,
+      "maximum_absolute_difference": 0.00010974840759014892,
+      "worst_source_record": 3349,
+      "worst_split": "calibration",
+      "rows_above_tolerance": 0,
+      "rows_above_previous_1e_5_tolerance": 11
+    },
+    "forest_probabilities": {
+      "rows": 2035,
+      "maximum_absolute_difference": 0.0,
+      "worst_source_record": null,
+      "worst_split": null,
+      "rows_above_tolerance": 0,
+      "rows_above_previous_1e_5_tolerance": 0
+    }
+  },
+  "temperature_absolute_difference": 3.3379063291150146e-07,
+  "metric_tolerance": 2e-06,
+  "metric_absolute_differences": {
+    "training_prior": {
+      "accuracy": 0.0,
+      "macro_f1": 0.0,
+      "log_loss": 0.0,
+      "brier": 0.0,
+      "ece": 0.0
+    },
+    "logistic_raw": {
+      "accuracy": 0.0,
+      "macro_f1": 0.0,
+      "log_loss": 5.716307779901619e-08,
+      "brier": 2.94597564953758e-08,
+      "ece": 8.637747007239627e-09
+    },
+    "logistic_calibrated": {
+      "accuracy": 0.0,
+      "macro_f1": 0.0,
+      "log_loss": 5.311270465102602e-08,
+      "brier": 2.6777075917694404e-08,
+      "ece": 1.4062513839160906e-08
+    },
+    "random_forest": {
+      "accuracy": 0.0,
+      "macro_f1": 0.0,
+      "log_loss": 0.0,
+      "brier": 0.0,
+      "ece": 0.0
+    }
+  },
+  "baseline_environment": {
+    "python": "3.13.17",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.16.3",
+      "scikit-learn": "1.7.2",
+      "joblib": "1.5.2",
+      "threadpoolctl": "3.6.0"
+    },
+    "threads": 1
+  },
+  "candidate_environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.16.3",
+      "scikit-learn": "1.7.2",
+      "joblib": "1.5.2",
+      "threadpoolctl": "3.6.0"
+    },
+    "threads": 1
+  },
+  "baseline_manifest_sha256": "523d7ecad560df879f33dcd9dce744b3be25f5e9feadb5d29824a97bff66c9e0",
+  "candidate_manifest_sha256": "da16072b3346b17a1fa93db2653da8ab845be75f321e8b85aba98ea4a13ffa70",
+  "scope": "Fresh training comparison; source, split, labels and every predicted class must match exactly. Numeric tolerances cover observed cross-platform BLAS/L-BFGS variation, not changed data or methods. Independent artifact reconciliation is a separate required check. All rows are examined even after a discrepancy; first 20 failure descriptions retained."
+}

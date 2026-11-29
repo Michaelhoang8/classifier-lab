@@ -39,9 +39,10 @@ jobs:
       - run: pip install -r requirements-training.txt
       - run: python scripts/verify_study.py
       - run: python scripts/test_verifier.py
+      - run: python scripts/test_reproduction.py
       - run: python scripts/train.py --output runtime/reproduced
-      - run: python scripts/check_reproduction.py runtime/reproduced
       - run: python scripts/verify_study.py --artifacts runtime/reproduced --report runtime/reproduced/independent.json
+      - run: python scripts/check_reproduction.py runtime/reproduced
       - uses: actions/upload-artifact@v4
         if: always()
         with:

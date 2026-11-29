@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-29",
+  "runner": "Owned Docker container classifier-repro-linux, automatically removed; read-only project mount and isolated ignored output directory",
+  "image": "python:3.13.18-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+  "memory_limit": "2 GiB",
+  "cpu_limit": 2,
+  "dependencies": "requirements-training.txt",
+  "commands": [
+    "python scripts/train.py --output /out",
+    "python scripts/verify_study.py --artifacts /out --report /out/independent.json",
+    "python scripts/check_reproduction.py /out"
+  ],
+  "initial_outcome": "Reproduced CI failure at source 3191 with raw difference 1.1792053517981765e-5 under the original 1e-5 bound. Independent reconciliation passed.",
+  "complete_comparison": "evidence/linux-reproduction.json",
+  "independent_candidate_check": "evidence/linux-independent.json",
+  "model_or_data_changes": "None. Numerical comparison diagnostics and acceptance tolerance changed after complete measurement.",
+  "mutation_tests": {
+    "passed": 5,
+    "cases": [
+      "unchanged actual artifacts",
+      "two excessive differences including last row",
+      "changed predicted class",
+      "missing row",
+      "non-finite probability"
+    ]
+  }
+}
