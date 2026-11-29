@@ -26,6 +26,8 @@ Open <http://127.0.0.1:8899>. Python 3.11+; the app itself uses only the standar
 
 [Hypothetical input](docs/screenshots/hypothetical.jpg) · [Mobile measurements](docs/screenshots/mobile.jpg) · [Mobile inference](docs/screenshots/mobile-prediction.jpg). These are screenshots of the running app. The specimen outline is a **measured-axis schematic**, not an original bean photograph; the source archive contains tabular measurements, not photographs.
 
+[Watch the running workflow](docs/recordings/workflow.webm). This unedited Chromium recording comes from the [successful browser CI run](https://github.com/Michaelhoang8/classifier-lab/actions/runs/46303666441), which passed 23 interaction, responsive-layout and delayed-response checks. It is an automated demonstration, with [capture provenance](evidence/recording.json) and [executed results](evidence/browser-ci.json).
+
 - Click a matrix cell to inspect its exact held-out source rows. Dermason predicted as Sira contains 38 test errors.
 - Select a specimen to compare its reference/predicted cultivar and all seven probabilities.
 - Expand **Decision contributions** for an exact winner-versus-runner logit decomposition. It is not causal feature importance.

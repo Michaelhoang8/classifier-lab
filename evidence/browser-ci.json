@@ -1,0 +1,31 @@
+{
+  "verified_at": "2026-11-29T19:57:02.471475+00:00",
+  "passed": true,
+  "checks": [
+    "qualified_matrix_49_cells_and2035_test_rows",
+    "actual38_record_error_cohort_and_reference_prediction_distinction",
+    "all16_exact_logit_contributions_visible",
+    "cohort_pagination_preserves_filter",
+    "calibration_worsening_and_all_comparators_visible",
+    "actual_training_measurement_plot_has8124_points",
+    "bounded_hypothetical_inference_and_outside_range_warning",
+    "closed_and_reopened_form_ignores_old_delayed_response",
+    "delayed_list_cannot_override_newer_explicit_specimen_in_another_view",
+    "actual_download_saved_and_bound_to_qualified_source",
+    "390px_matrix_no_document_overflow",
+    "390px_measurements_no_document_overflow",
+    "390px_reliability_no_document_overflow",
+    "390px_method_no_document_overflow",
+    "768px_matrix_no_document_overflow",
+    "768px_measurements_no_document_overflow",
+    "768px_reliability_no_document_overflow",
+    "768px_method_no_document_overflow",
+    "1440px_matrix_no_document_overflow",
+    "1440px_measurements_no_document_overflow",
+    "1440px_reliability_no_document_overflow",
+    "1440px_method_no_document_overflow",
+    "zero_uncaught_browser_errors"
+  ],
+  "page_errors": [],
+  "scope": "Actual Chromium CI execution and viewport emulation; delayed-response fixture is separate from genuine model outputs."
+}

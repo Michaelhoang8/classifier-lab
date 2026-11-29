@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T19:54:46.675212+00:00",
+  "generated_at": "2026-11-29T20:10:16.478436+00:00",
   "scope": "Retained project sources, data, artifacts, documentation and evidence; excludes this inventory, ignored runtime/cache/venv and bytecode. Text is hashed after CRLF-to-LF normalization; publisher raw files and media retain exact bytes.",
   "files": [
     {
@@ -135,6 +135,12 @@
       "hash_mode": "canonical-lf"
     },
     {
+      "file": "docs/recordings/workflow.webm",
+      "bytes": 1090117,
+      "sha256": "67d58a96c68c052f3f09282e5e958d3cae3654ca207d82d9acdf8328fb5fe359",
+      "hash_mode": "exact-bytes"
+    },
+    {
       "file": "docs/RUNBOOK.md",
       "bytes": 5285,
       "sha256": "0f3bb84505f04f6f08f16934d01092342ac61d1e919626755c0102f48ae65fcc",
@@ -189,6 +195,12 @@
       "hash_mode": "exact-bytes"
     },
     {
+      "file": "evidence/browser-ci.json",
+      "bytes": 1395,
+      "sha256": "8cedf5341782d6f8d04bce6f13eb057e77394ca6f7c12aaa76e3a4bfba6172e6",
+      "hash_mode": "canonical-lf"
+    },
+    {
       "file": "evidence/browser-review.json",
       "bytes": 2637,
       "sha256": "177b56a22421d17b25c1dc6ef51eae588e28f23ee1a377fba85021bff0824001",
@@ -231,6 +243,12 @@
       "hash_mode": "canonical-lf"
     },
     {
+      "file": "evidence/recording.json",
+      "bytes": 616,
+      "sha256": "ee2f3a06f7e36e9254dee9f8b772e0f690c99c5a7164c8b0e277ee85d005b3e6",
+      "hash_mode": "canonical-lf"
+    },
+    {
       "file": "evidence/reproduction.json",
       "bytes": 419,
       "sha256": "1de668aa7acc75e01b51aca17bbb7fd19d462e9933bf0555beb3ff129e4f6048",
@@ -239,7 +257,7 @@
     {
       "file": "evidence/screenshots.json",
       "bytes": 3162,
-      "sha256": "daa62baf35705c36941b237b316932dd798ccee4cc221da79521e28bc0805f7d",
+      "sha256": "73920f4190b7ef82ce0254da924a374582999712c4bd02db96d9e95434c87b24",
       "hash_mode": "canonical-lf"
     },
     {
@@ -418,8 +436,8 @@
     },
     {
       "file": "README.md",
-      "bytes": 8139,
-      "sha256": "d95be889825f7d2d1abf04380fd080c42d64d7fb93cd4debf82bce688b0285f5",
+      "bytes": 8563,
+      "sha256": "9fc9fa89a0ade35b5f1842c1a607e8162778fcb33994682d493eab6d4d3519ec",
       "hash_mode": "canonical-lf"
     },
     {
