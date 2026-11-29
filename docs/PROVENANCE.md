@@ -1,5 +1,7 @@
 # Provenance and licenses
 
+Fraunces, Manrope and JetBrains Mono are bundled as unchanged variable TrueType files from the Google Fonts repository, under SIL Open Font License 1.1. [Exact immutable source URLs, SHA-256 hashes and local licences](font-provenance.json) are retained. The dark study and original CSV route load the fonts locally; neither makes a font-service request.
+
 The UCI **Dry Bean** dataset (DOI [10.24432/C50S4B](https://doi.org/10.24432/C50S4B)) was retrieved 2026-11-29 from the official archive. Creators: Murat Koklu and Ilker Ali Ozkan. Associated publication: *Multiclass Classification of Dry Beans Using Computer Vision and Machine Learning Techniques*, 2020, DOI 10.1016/j.compag.2020.105507. UCI explicitly assigns CC BY 4.0. The original archive's ARFF and description retain the publisher's citation text; the license text is included unchanged.
 
 Archive: 4,738,776 bytes, SHA-256 `0a64eff5be87f48c3dbbfc0a12a56c5d5b5167ef8e61cd45d69b3e7c7130c06f`. Original ARFF: 3,813,205 bytes, SHA-256 `b2a4a76a2aedfb8ed415adfc1bfc70b5f202cb00cb72e500766e364c14834014`. [Machine-readable source record](../dataset/provenance.json) includes all downloaded file hashes. The ignored ZIP also contains an XLSX copy; no image dataset is bundled or claimed.

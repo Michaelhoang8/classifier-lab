@@ -1,12 +1,12 @@
 const $ = (id) => document.getElementById(id);
 const COLORS = [
-  "#8b496e",
-  "#b78c45",
-  "#547e7c",
-  "#6b65a0",
-  "#b65a50",
-  "#6c8749",
-  "#9b7869",
+  "#e19dbc",
+  "#e7bd75",
+  "#8dc6bb",
+  "#b0a4ef",
+  "#ed9c8f",
+  "#b5ce86",
+  "#c9ab94",
 ];
 const pct = (value) => `${(value * 100).toFixed(1)}%`;
 const number = (value, digits = 4) =>
@@ -91,8 +91,8 @@ function matrix() {
       const strength = count / total;
       cell.style.backgroundColor =
         i === j
-          ? `rgba(70,37,79,${0.16 + 0.84 * strength})`
-          : `rgba(180,77,70,${count ? 0.13 + 0.6 * Math.sqrt(strength) : 0.035})`;
+          ? `rgba(139,107,190,${0.16 + 0.54 * strength})`
+          : `rgba(221,127,112,${count ? 0.11 + 0.4 * Math.sqrt(strength) : 0.025})`;
       if (i === j && strength > 0.4) cell.style.color = "#fff";
       cell.append(node("small", pct(strength)));
       cell.setAttribute(
@@ -224,7 +224,7 @@ function renderSpecimen() {
       y1: 130,
       x2: 300,
       y2: 130,
-      stroke: "#c6b9d0",
+      stroke: "#44364e",
       "stroke-dasharray": "3 5",
     }),
     svg("line", {
@@ -232,7 +232,7 @@ function renderSpecimen() {
       y1: 25,
       x2: 170,
       y2: 235,
-      stroke: "#c6b9d0",
+      stroke: "#44364e",
       "stroke-dasharray": "3 5",
     }),
   );
@@ -266,7 +266,7 @@ function renderSpecimen() {
       y1: 35,
       x2: 170,
       y2: 225,
-      stroke: "#69416e",
+      stroke: "#c8a7ee",
       "stroke-width": 0.8,
     }),
     svg("line", {
@@ -274,7 +274,7 @@ function renderSpecimen() {
       y1: 130,
       x2: 170 + (minor * scale) / 2,
       y2: 130,
-      stroke: "#69416e",
+      stroke: "#c8a7ee",
       "stroke-width": 0.8,
     }),
   );
@@ -285,9 +285,9 @@ function renderSpecimen() {
         x: 170,
         y: 252,
         "text-anchor": "middle",
-        fill: "#75667d",
+        fill: "#b2a7bc",
         "font-size": 12,
-        "font-family": "Consolas,monospace",
+        "font-family": "JetBrains Mono,monospace",
       },
       `Major ${number(major, 2)} / minor ${number(minor, 2)}`,
     ),
@@ -373,7 +373,7 @@ function reliability() {
       x = left + value * (right - left),
       y = bottom - value * (bottom - top);
     chart.append(
-      svg("line", { x1: left, y1: y, x2: right, y2: y, stroke: "#d8cddd" }),
+      svg("line", { x1: left, y1: y, x2: right, y2: y, stroke: "#39303f" }),
       svg(
         "text",
         {
@@ -381,7 +381,7 @@ function reliability() {
           y: y + 4,
           "text-anchor": "end",
           "font-size": 12,
-          fill: "#75667d",
+          fill: "#b2a7bc",
         },
         pct(value),
       ),
@@ -392,7 +392,7 @@ function reliability() {
           y: bottom + 25,
           "text-anchor": "middle",
           "font-size": 12,
-          fill: "#75667d",
+          fill: "#b2a7bc",
         },
         pct(value),
       ),
@@ -404,13 +404,13 @@ function reliability() {
       y1: bottom,
       x2: right,
       y2: top,
-      stroke: "#a791b1",
+      stroke: "#756581",
       "stroke-dasharray": "5 5",
     }),
   );
   [
-    ["logistic_raw", "#a26748"],
-    ["logistic_calibrated", "#69416e"],
+    ["logistic_raw", "#efb58c"],
+    ["logistic_calibrated", "#c8a7ee"],
   ].forEach(([name, color]) => {
     const bins = study.test_metrics[name].reliability_bins.filter(
       (bin) => bin.count,
@@ -449,12 +449,12 @@ function reliability() {
   chart.append(
     svg(
       "text",
-      { x: 80, y: 45, "font-size": 13, fill: "#a26748" },
+      { x: 80, y: 45, "font-size": 13, fill: "#efb58c" },
       "Raw logistic",
     ),
     svg(
       "text",
-      { x: 80, y: 67, "font-size": 13, fill: "#69416e" },
+      { x: 80, y: 67, "font-size": 13, fill: "#c8a7ee" },
       "Temperature calibrated",
     ),
   );
@@ -592,18 +592,18 @@ function drawScatter() {
     ymax = Math.max(...ys);
   const xx = (x) => left + ((x - xmin) / (xmax - xmin || 1)) * (right - left),
     yy = (y) => bottom - ((y - ymin) / (ymax - ymin || 1)) * (bottom - top);
-  ctx.font = "12px Consolas,monospace";
+  ctx.font = '12px "JetBrains Mono",monospace';
   ctx.lineWidth = 1;
   for (let tick = 0; tick <= 4; tick++) {
     const f = tick / 4,
       x = left + f * (right - left),
       y = bottom - f * (bottom - top);
-    ctx.strokeStyle = "#d8cddd";
+    ctx.strokeStyle = "#39303f";
     ctx.beginPath();
     ctx.moveTo(left, y);
     ctx.lineTo(right, y);
     ctx.stroke();
-    ctx.fillStyle = "#75667d";
+    ctx.fillStyle = "#b2a7bc";
     ctx.textAlign = "right";
     ctx.fillText(number(ymin + f * (ymax - ymin), 2), left - 10, y + 4);
     ctx.textAlign = "center";
@@ -629,12 +629,12 @@ function drawScatter() {
     ctx.globalAlpha = 1;
     if (!item.point[4] || selected?.source_record === item.point[0]) {
       ctx.strokeStyle =
-        selected?.source_record === item.point[0] ? "#23152e" : "#b84942";
+        selected?.source_record === item.point[0] ? "#f6ecff" : "#f7a88f";
       ctx.lineWidth = 1.3;
       ctx.stroke();
     }
   }
-  ctx.fillStyle = "#75667d";
+  ctx.fillStyle = "#b2a7bc";
   ctx.textAlign = "center";
   ctx.fillText(pretty(plot.x), (left + right) / 2, box.height - 4);
 }

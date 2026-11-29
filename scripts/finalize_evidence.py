@@ -88,7 +88,7 @@ def main():
         ):
             continue
         raw = path.read_bytes()
-        text = not relative.startswith("dataset/raw/") and (
+        text = not relative.startswith(("dataset/raw/", "docs/licenses/")) and (
             path.suffix in TEXT
             or path.name in {"LICENSE", ".gitattributes", ".gitignore"}
         )

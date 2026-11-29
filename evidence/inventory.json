@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-29T19:45:28.951792+00:00",
+  "generated_at": "2026-11-29T19:54:46.675212+00:00",
   "scope": "Retained project sources, data, artifacts, documentation and evidence; excludes this inventory, ignored runtime/cache/venv and bytecode. Text is hashed after CRLF-to-LF normalization; publisher raw files and media retain exact bytes.",
   "files": [
     {
       "file": ".gitattributes",
-      "bytes": 351,
-      "sha256": "c36e54c3edb7147a9f8326438e9d38ad35e78fbb6268e29c4f202968a4a1ee8a",
+      "bytes": 410,
+      "sha256": "108f2596708acc8d4004c5cc380b4440ffb0078e66c90c6ac6d2f1aebe0b54c3",
       "hash_mode": "canonical-lf"
     },
     {
@@ -87,6 +87,12 @@
       "hash_mode": "canonical-lf"
     },
     {
+      "file": "docs/font-provenance.json",
+      "bytes": 2621,
+      "sha256": "53b9d3053b52fa25a58652e104ee4c7623b5666703f0b2a5fc6791da3a689c26",
+      "hash_mode": "canonical-lf"
+    },
+    {
       "file": "docs/INTERVIEW.md",
       "bytes": 3246,
       "sha256": "2a6ada711f0f24bee1f8276bfe7e275c3e9b7987d6a59247be5658b8c222a311",
@@ -99,6 +105,24 @@
       "hash_mode": "canonical-lf"
     },
     {
+      "file": "docs/licenses/fraunces-OFL.txt",
+      "bytes": 4391,
+      "sha256": "bdf4c22802eaf804f998195871c6b8938aac2ac14b2d78a8bd66a6f1eced833b",
+      "hash_mode": "exact-bytes"
+    },
+    {
+      "file": "docs/licenses/jetbrainsmono-OFL.txt",
+      "bytes": 4399,
+      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
+      "hash_mode": "exact-bytes"
+    },
+    {
+      "file": "docs/licenses/manrope-OFL.txt",
+      "bytes": 4387,
+      "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b",
+      "hash_mode": "exact-bytes"
+    },
+    {
       "file": "docs/METHOD.md",
       "bytes": 4833,
       "sha256": "fd3fa8b8952b18c30db63d93861c59f79ed2b0aedeca21661004dff2746e0163",
@@ -106,8 +130,8 @@
     },
     {
       "file": "docs/PROVENANCE.md",
-      "bytes": 2862,
-      "sha256": "74b3d620630471d93c73f80a3ffbf0efbc158b5f4624ec6107366fffeaca99ff",
+      "bytes": 3217,
+      "sha256": "bf452713897c7ced8f6d1068c4f658c9ebc324129d96b0d982df9523359607e4",
       "hash_mode": "canonical-lf"
     },
     {
@@ -118,56 +142,56 @@
     },
     {
       "file": "docs/screenshots/confusion-matrix.jpg",
-      "bytes": 102683,
-      "sha256": "9b92020555b8348623d86d9e4297e6483dbc1a3f8fa019908b5c2e65cfee420d",
+      "bytes": 111672,
+      "sha256": "827d4d70df2acf4191bd3492f24b26fd517b691530a74ba67690fec87745f137",
       "hash_mode": "exact-bytes"
     },
     {
       "file": "docs/screenshots/decision-contributions.jpg",
-      "bytes": 109968,
-      "sha256": "654b3cb4e0faf8cc1d751dadaa64a8f7c9e47ea05c8e4cfed0c7f2c0b84ae42a",
+      "bytes": 117555,
+      "sha256": "31f7b8eb943d956b53c35b3596b980072d85ea5a3e52b64c05c27ea92a924a9e",
       "hash_mode": "exact-bytes"
     },
     {
       "file": "docs/screenshots/error-cohort.jpg",
-      "bytes": 94693,
-      "sha256": "8dc1dca8488fde8b1003f37e07463f036f27bc9de7bd5fe88d4cfeaa36497e8e",
+      "bytes": 107749,
+      "sha256": "9757dddc98cca32c65c5b0f41b093a1c451ed9918511fe2b69dec849ddaa523c",
       "hash_mode": "exact-bytes"
     },
     {
       "file": "docs/screenshots/hypothetical.jpg",
-      "bytes": 81814,
-      "sha256": "25a86ba7e6f171da81bbbc7b17e332cc24a6d93c418cfd97882e3a702163b477",
+      "bytes": 78124,
+      "sha256": "759f254e60a05a4e9f05e42ef3ac530a5e3569247568db88bf93a3214c0b5ecd",
       "hash_mode": "exact-bytes"
     },
     {
       "file": "docs/screenshots/measurements.jpg",
-      "bytes": 96984,
-      "sha256": "98e6078aa00c0a24d5b0ecc4390f399634c3bdec54d55a095f11fd8bb06932c5",
+      "bytes": 106195,
+      "sha256": "d2068deb5cceda6847b2032070871ea5b6ff1ebbc2d04d57bdbd0af1b86fccb3",
       "hash_mode": "exact-bytes"
     },
     {
       "file": "docs/screenshots/mobile-prediction.jpg",
-      "bytes": 35015,
-      "sha256": "cd0c4a2e542788e22b61aa59edac0c255cbb671dbe19b638c194d9bb115e4d1c",
+      "bytes": 36177,
+      "sha256": "5dd5dc36e4150b9675194125f22d3e0f04f7eb70f228b4a7847e35b1c6297aba",
       "hash_mode": "exact-bytes"
     },
     {
       "file": "docs/screenshots/mobile.jpg",
-      "bytes": 32780,
-      "sha256": "10231c020dd5a6c87c48985bae321d145a2694fe64d3e23a1cb2df4358d397a5",
+      "bytes": 31960,
+      "sha256": "ad1409ccf2c609945c203390b73e297dc47832e37e0d1ecf36bcf4ccae9a3250",
       "hash_mode": "exact-bytes"
     },
     {
       "file": "docs/screenshots/reliability.jpg",
-      "bytes": 85344,
-      "sha256": "56bb5e069d883909a23997319222495692a19a8050a7d7389a2151a679dc7253",
+      "bytes": 103726,
+      "sha256": "007e62cab359d509ce32e666a671ee00f5c0db8c7526fe87b46ac0baf9c06594",
       "hash_mode": "exact-bytes"
     },
     {
       "file": "evidence/browser-review.json",
-      "bytes": 1855,
-      "sha256": "0c20704a72b4a5e49e65bd7a9e6026e6469ac8281f73bed10c931222a8f4346d",
+      "bytes": 2637,
+      "sha256": "177b56a22421d17b25c1dc6ef51eae588e28f23ee1a377fba85021bff0824001",
       "hash_mode": "canonical-lf"
     },
     {
@@ -214,8 +238,8 @@
     },
     {
       "file": "evidence/screenshots.json",
-      "bytes": 3159,
-      "sha256": "44e3b35b5d64ed26fe9cc0e1d313d4f17669daf83ddc3bbae539c839a7876eae",
+      "bytes": 3162,
+      "sha256": "daa62baf35705c36941b237b316932dd798ccee4cc221da79521e28bc0805f7d",
       "hash_mode": "canonical-lf"
     },
     {
@@ -268,8 +292,8 @@
     },
     {
       "file": "portfolio/server.py",
-      "bytes": 11719,
-      "sha256": "17e7ed57c3d4a52be328f2f6a67861c150cf769ff455c8cd5885e7ba70fb483d",
+      "bytes": 12108,
+      "sha256": "d9a64d9b88c7f6b08008b6aca69fcf53eab0f98a6ab0272608cab1b7f34cc3ba",
       "hash_mode": "canonical-lf"
     },
     {
@@ -291,6 +315,30 @@
       "hash_mode": "canonical-lf"
     },
     {
+      "file": "portfolio/static/fonts/fraunces.ttf",
+      "bytes": 360440,
+      "sha256": "177ff6c0f14e5550a3c624247cd1189611d4eb65d000b14944c63d967958abbb",
+      "hash_mode": "exact-bytes"
+    },
+    {
+      "file": "portfolio/static/fonts/jetbrainsmono.ttf",
+      "bytes": 187208,
+      "sha256": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda",
+      "hash_mode": "exact-bytes"
+    },
+    {
+      "file": "portfolio/static/fonts/manrope.ttf",
+      "bytes": 164700,
+      "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6",
+      "hash_mode": "exact-bytes"
+    },
+    {
+      "file": "portfolio/static/fonts.css",
+      "bytes": 501,
+      "sha256": "5ca09c0cfc8a96b9e4947c0eb459ee7646ec2a7d5baf43f3122ac0384dd1b88b",
+      "hash_mode": "canonical-lf"
+    },
+    {
       "file": "portfolio/static/identities.css",
       "bytes": 30799,
       "sha256": "68c9dbd9082d42628e6deb2cea68efdab5f5f1c9ee440f63060a1ae65b4ee72f",
@@ -304,14 +352,20 @@
     },
     {
       "file": "portfolio/static/index.html",
-      "bytes": 8878,
-      "sha256": "d6afe6aa1b4f6e0297197fba964bd80b11ff4ea0a41bdd975aac62eedfbb845c",
+      "bytes": 9227,
+      "sha256": "761f9093b1d4489805f4b7c8b8f0d394607a0ec91958a6246564eb4ece553771",
+      "hash_mode": "canonical-lf"
+    },
+    {
+      "file": "portfolio/static/legacy-dark.css",
+      "bytes": 1515,
+      "sha256": "02d95dd1053703b81324c39379b713c7eb93b06665da9a3d40a26073ea513f44",
       "hash_mode": "canonical-lf"
     },
     {
       "file": "portfolio/static/legacy.html",
-      "bytes": 3904,
-      "sha256": "e7e59b0f3c215caa79363c6a826e85823a66f45765d255706da02eab4df1d194",
+      "bytes": 4006,
+      "sha256": "f24e2e70fbfc3c8ebac6cda94080f317f83a3d6c61d94c04bd26bbfc02f3f33e",
       "hash_mode": "canonical-lf"
     },
     {
@@ -340,14 +394,14 @@
     },
     {
       "file": "portfolio/static/study.css",
-      "bytes": 14000,
-      "sha256": "f32dcdc02e25f932f7a7faaf48d03f287c44cdfe639781ab3ac22183aa6cfd41",
+      "bytes": 14197,
+      "sha256": "c082cc9a1b4ad63a5d05b8ad87f85a3ca7b9de27c5d346e4ea138dce32affe85",
       "hash_mode": "canonical-lf"
     },
     {
       "file": "portfolio/static/study.js",
-      "bytes": 24144,
-      "sha256": "eb0b733e0183628dacb8a94ce3c9b6baa5fa394bf8bcf93592d4bf0f3b23fbcc",
+      "bytes": 24163,
+      "sha256": "17b34e00bf933f4760406e0c7b1980b994fdffe4f500af246568c20e623f0bc9",
       "hash_mode": "canonical-lf"
     },
     {
@@ -364,8 +418,8 @@
     },
     {
       "file": "README.md",
-      "bytes": 7923,
-      "sha256": "0c4839ad74a421299e34660b6e96df5fb3cc4ec8f1a388e3902034a479324d52",
+      "bytes": 8139,
+      "sha256": "d95be889825f7d2d1abf04380fd080c42d64d7fb93cd4debf82bce688b0285f5",
       "hash_mode": "canonical-lf"
     },
     {
@@ -388,8 +442,8 @@
     },
     {
       "file": "scripts/finalize_evidence.py",
-      "bytes": 4720,
-      "sha256": "ea4dc07f4d06256836e65b0d008d7201a10ba6a0b94aee37f66f24426574245e",
+      "bytes": 4740,
+      "sha256": "4dcf6b37c85cc90c629f43446d798bb00dd1faff82c07e16d141dffd607ddceb",
       "hash_mode": "canonical-lf"
     },
     {

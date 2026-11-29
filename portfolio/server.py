@@ -164,6 +164,11 @@ def handler_for(database, api_key=None):
                     db.close()
                 return
             files = {
+                "/fonts.css": ("fonts.css", "text/css; charset=utf-8"),
+                "/legacy-dark.css": ("legacy-dark.css", "text/css; charset=utf-8"),
+                "/fonts/fraunces.ttf": ("fonts/fraunces.ttf", "font/ttf"),
+                "/fonts/manrope.ttf": ("fonts/manrope.ttf", "font/ttf"),
+                "/fonts/jetbrainsmono.ttf": ("fonts/jetbrainsmono.ttf", "font/ttf"),
                 "/": ("index.html", "text/html; charset=utf-8"),
                 "/identities.css": ("identities.css", "text/css; charset=utf-8"),
                 "/csv_columns.js": ("csv_columns.js", "text/javascript; charset=utf-8"),

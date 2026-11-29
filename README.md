@@ -2,6 +2,8 @@
 
 A reproducible multiclass study of **13,611 real dry-bean measurements** from UCI. Inspect the confusion matrix, individual errors, exact linear decision contributions, training neighbours and probability calibration. The browser runs against qualified, hash-bound artifacts; no model training or paid API is needed to explore them.
 
+The interface uses a dark plum palette, Fraunces display type, Manrope text and JetBrains Mono measurements. All fonts are bundled locally with their [licences and exact upstream hashes](docs/font-provenance.json).
+
 ![Running confusion-matrix workbench](docs/screenshots/confusion-matrix.jpg)
 
 ## Run

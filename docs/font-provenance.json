@@ -1,0 +1,54 @@
+{
+  "downloaded_at_utc": "2026-11-29T19:46:30.636328+00:00",
+  "upstream_commit": "5026800714d07231937d92eb4cceabf06e05d74e",
+  "files": [
+    {
+      "file": "portfolio/static/fonts/fraunces.ttf",
+      "source": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/fraunces/Fraunces%5BSOFT%2CWONK%2Copsz%2Cwght%5D.ttf",
+      "bytes": 360440,
+      "sha256": "177ff6c0f14e5550a3c624247cd1189611d4eb65d000b14944c63d967958abbb",
+      "license": "SIL Open Font License 1.1",
+      "modifications": "None; original upstream bytes"
+    },
+    {
+      "file": "docs/licenses/fraunces-OFL.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/fraunces/OFL.txt",
+      "bytes": 4391,
+      "sha256": "bdf4c22802eaf804f998195871c6b8938aac2ac14b2d78a8bd66a6f1eced833b",
+      "license": "SIL Open Font License 1.1",
+      "modifications": "None; original upstream bytes"
+    },
+    {
+      "file": "portfolio/static/fonts/manrope.ttf",
+      "source": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/manrope/Manrope%5Bwght%5D.ttf",
+      "bytes": 164700,
+      "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6",
+      "license": "SIL Open Font License 1.1",
+      "modifications": "None; original upstream bytes"
+    },
+    {
+      "file": "docs/licenses/manrope-OFL.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/manrope/OFL.txt",
+      "bytes": 4387,
+      "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b",
+      "license": "SIL Open Font License 1.1",
+      "modifications": "None; original upstream bytes"
+    },
+    {
+      "file": "portfolio/static/fonts/jetbrainsmono.ttf",
+      "source": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf",
+      "bytes": 187208,
+      "sha256": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda",
+      "license": "SIL Open Font License 1.1",
+      "modifications": "None; original upstream bytes"
+    },
+    {
+      "file": "docs/licenses/jetbrainsmono-OFL.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/jetbrainsmono/OFL.txt",
+      "bytes": 4399,
+      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
+      "license": "SIL Open Font License 1.1",
+      "modifications": "None; original upstream bytes"
+    }
+  ]
+}

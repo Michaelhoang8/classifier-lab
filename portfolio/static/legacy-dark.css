@@ -1,0 +1,61 @@
+/* Preserve the original CSV workflow with the current local typography and palette. */
+body[data-app="train"] {
+  color-scheme: dark;
+  --bg: #111015;
+  --paper: #111015;
+  --surface: #191620;
+  --field: #151219;
+  --ink: #eee9f4;
+  --muted: #b2a7bc;
+  --line: #39303f;
+  --blue: #c8a7ee;
+  --accent: #f7a88f;
+  font:
+    16px/1.6 "Manrope",
+    sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+body[data-app="train"] * {
+  font-family: "Manrope", sans-serif;
+}
+body[data-app="train"] :is(h1, h2, h3, header a:first-child) {
+  font-family: "Fraunces", serif;
+  font-weight: 500;
+}
+body[data-app="train"]
+  :is(textarea, pre, code, input[type="number"], .stat strong) {
+  font-family: "JetBrains Mono", monospace;
+}
+body[data-app="train"] .primary {
+  background: var(--blue);
+  color: #19121f;
+  font-size: 14px;
+}
+body[data-app="train"] .source,
+body[data-app="train"] .results,
+body[data-app="train"] .panel,
+body[data-app="train"] .upload,
+body[data-app="train"] .summary {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+body[data-app="train"] :is(label, legend, button, input, select, textarea) {
+  font-size: 14px;
+}
+body[data-app="train"] #notice.error {
+  color: #f7a88f !important;
+}
+body[data-app="train"] #source {
+  background: var(--field);
+  color: var(--ink);
+}
+body[data-app="train"] .results .matrix div {
+  background: #33293f;
+  color: var(--ink);
+}
+body[data-app="train"] .results .matrix .error-cell {
+  background: #3b272e;
+  color: var(--ink);
+}

@@ -21,5 +21,23 @@
     "comparison": "Exact parsed object parity with GET /api/study verified by parent after actual browser download."
   },
   "screenshots": "evidence/screenshots.json",
-  "limits": "Mobile is browser viewport emulation, not physical-device testing. Delayed-response unit probes are documented in the independent review; full browser race checks and WebM recording are authored for CI and were not locally executed."
+  "limits": "Mobile is browser viewport emulation, not physical-device testing. Delayed-response unit probes are documented in the independent review; full browser race checks and WebM recording are authored for CI and were not locally executed.",
+  "visual_revision": {
+    "date": "2026-11-29",
+    "theme": "Dark plum; RGB17,16,21 root background",
+    "fonts": {
+      "body": "Manrope",
+      "display": "Fraunces",
+      "measurements": "JetBrains Mono"
+    },
+    "source": "docs/font-provenance.json",
+    "checks": [
+      "Browser FontFaceSet status loaded; computed body and heading families match Manrope and Fraunces",
+      "All eight retained screenshots recaptured through actual CUA after theme/font change",
+      "Desktop1440x1000 and mobile390x844 workflows checked;375px mobile document has no page overflow",
+      "Legacy binary trainer styled dark too; synthetic sample trained successfully",
+      "No warning or error logs observed in final study workflows"
+    ],
+    "data_or_model_change": false
+  }
 }

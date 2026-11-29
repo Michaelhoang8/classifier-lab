@@ -16,3 +16,6 @@ dataset/raw/CC-BY-4.0.txt -whitespace
 *.png -text
 *.jpg -text
 *.mp4 -text
+*.webm -text
+*.ttf -text
+docs/licenses/* -text -whitespace
