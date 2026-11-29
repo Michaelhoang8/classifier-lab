@@ -1,0 +1,71 @@
+{
+  "recorded_at": "2026-11-29T19:33:47.405850+00:00",
+  "capture": "Actual running loopback application, parent-agent CUA browser review on 2026-11-29. Original JPEG bytes, not generated mockups.",
+  "schematic": "Specimen ellipses derive from measured major/minor axes; the source archive does not contain bean photographs.",
+  "screenshots": [
+    {
+      "file": "docs/screenshots/confusion-matrix.jpg",
+      "bytes": 102683,
+      "sha256": "9b92020555b8348623d86d9e4297e6483dbc1a3f8fa019908b5c2e65cfee420d",
+      "width": 1425,
+      "height": 990,
+      "description": "Actual 2,035-row test confusion matrix, seven cultivars, selected source row 3864."
+    },
+    {
+      "file": "docs/screenshots/error-cohort.jpg",
+      "bytes": 94693,
+      "sha256": "8dc1dca8488fde8b1003f37e07463f036f27bc9de7bd5fe88d4cfeaa36497e8e",
+      "width": 1425,
+      "height": 990,
+      "description": "Actual 38-row DERMASON to SIRA error cohort; source row 13590, predicted Sira 85.4% against Dermason reference."
+    },
+    {
+      "file": "docs/screenshots/decision-contributions.jpg",
+      "bytes": 109968,
+      "sha256": "654b3cb4e0faf8cc1d751dadaa64a8f7c9e47ea05c8e4cfed0c7f2c0b84ae42a",
+      "width": 1425,
+      "height": 990,
+      "description": "Actual source row 13590 winner/runner logit contributions, including Perimeter +3.093 and Shape Factor 1 -2.420."
+    },
+    {
+      "file": "docs/screenshots/reliability.jpg",
+      "bytes": 85344,
+      "sha256": "56bb5e069d883909a23997319222495692a19a8050a7d7389a2151a679dc7253",
+      "width": 1425,
+      "height": 990,
+      "description": "Actual raw/calibrated reliability, held-out metrics and explicit calibration worsening result."
+    },
+    {
+      "file": "docs/screenshots/measurements.jpg",
+      "bytes": 96984,
+      "sha256": "98e6078aa00c0a24d5b0ecc4390f399634c3bdec54d55a095f11fd8bb06932c5",
+      "width": 1425,
+      "height": 990,
+      "description": "Actual 8,124 training specimens plotted by Major/Minor Axis Length. Sidebar source row 3864 remains separately labeled TEST."
+    },
+    {
+      "file": "docs/screenshots/hypothetical.jpg",
+      "bytes": 81814,
+      "sha256": "25a86ba7e6f171da81bbbc7b17e332cc24a6d93c418cfd97882e3a702163b477",
+      "width": 1425,
+      "height": 990,
+      "description": "Actual inference using source row 13590 values; Sira 85.4%, clearly labeled hypothetical rather than a changed source observation."
+    },
+    {
+      "file": "docs/screenshots/mobile.jpg",
+      "bytes": 32780,
+      "sha256": "10231c020dd5a6c87c48985bae321d145a2694fe64d3e23a1cb2df4358d397a5",
+      "width": 375,
+      "height": 812,
+      "description": "Actual 390 by 844 requested mobile viewport, 375px document without page overflow; Test Area/Aspect ratio plot."
+    },
+    {
+      "file": "docs/screenshots/mobile-prediction.jpg",
+      "bytes": 35015,
+      "sha256": "cd0c4a2e542788e22b61aa59edac0c255cbb671dbe19b638c194d9bb115e4d1c",
+      "width": 375,
+      "height": 812,
+      "description": "Actual mobile hypothetical input using source row 3864: Bombay 100%, with Minor Axis Length and Shape Factor 1 outside-training-range warnings."
+    }
+  ]
+}

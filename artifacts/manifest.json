@@ -1,0 +1,17 @@
+{
+  "format": "classifier-lab/artifact-manifest-v2",
+  "files": {
+    "model.json": "afb1e7cfbc82f6a325e5f9013d1e898d545df10eddded8c49dfe5fd17a9e6e28",
+    "records.jsonl": "7a7673d41881ed0f3302e224688ca5a3f6db2a9e97b454df0def4b19a187e181",
+    "study.json": "410e10ec5be5aceca983f090cd4002efe1da5665867fbcb3102c0d3ce102a909"
+  },
+  "source_sha256": "b2a4a76a2aedfb8ed415adfc1bfc70b5f202cb00cb72e500766e364c14834014",
+  "split_sha256": "9db632d35d584d77b6c7d3931cfa165eb3992ad64e8223ed9e9fef880ac005ef",
+  "training_source_hashes": {
+    "scripts/train.py": "93af0b646b96a6c8ec45ac0a5ce94d17f3be1c5ef969392b791bd9a929a4c5e6",
+    "study/data.py": "d5be10453fa95beb6edbcabd3cb6d8dc43453caf8cbdd4028106ae21f8fb5e57",
+    "study/evaluation.py": "b4881574544324b81b2ba365ccaad15454413f8e3fffb24c8a7e2ca818a4f61d",
+    "study/inference.py": "c99563a09d47d54ca23a96c1b08ec5314d6c08a6304dd019458573520525d3b7",
+    "requirements-training.txt": "1f7f8812b30d8c40e0a7cd2fb9f36a79a9ad37a582b626f122c3019181aee73c"
+  }
+}

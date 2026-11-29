@@ -8,15 +8,15 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     env:
-      PYTHONUTF8: '1'
+      PYTHONUTF8: "1"
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest]
-        python-version: ['3.11', '3.12', '3.13']
+        os: [ubuntu-24.04]
+        python-version: ["3.11", "3.12", "3.13"]
         include:
           - os: windows-latest
-            python-version: '3.13'
+            python-version: "3.13"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,6 +25,44 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: "22"
       - run: node --test
       - run: python check_js.py
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements-training.txt
+      - run: python scripts/verify_study.py
+      - run: python scripts/test_verifier.py
+      - run: python scripts/train.py --output runtime/reproduced
+      - run: python scripts/check_reproduction.py runtime/reproduced
+      - run: python scripts/verify_study.py --artifacts runtime/reproduced --report runtime/reproduced/independent.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: training-reproduction
+          path: |
+            runtime/reproduced/reproduction.json
+            runtime/reproduced/independent.json
+            evidence/independent-reconciliation.json
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install playwright==1.58.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/verify_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-browser-evidence
+          path: runtime/browser

@@ -1,0 +1,23 @@
+{
+  "validated_on": "2026-11-29",
+  "environment": "Windows, Python 3.13, Node 24.20.0; pinned scientific requirements in .venv",
+  "passed": true,
+  "executed": [
+    {"command": "python -m unittest discover -s tests -v", "tests": 37, "result": "passed", "scope": "21 retained legacy and 16 study/actual-HTTP tests; includes rehashed artifact mutations, oversized integer 400 and attachment-body parity"},
+    {"command": ".venv/Scripts/python scripts/test_verifier.py", "tests": 7, "result": "passed", "scope": "Independent verifier rejects missing inventories and rehashed source/split/count/prediction/confidence mutations"},
+    {"command": "node --test", "tests": 5, "result": "passed", "scope": "Retained legacy asynchronous text-import tests"},
+    {"command": "python check_js.py", "result": "passed", "scope": "All served JavaScript syntax"},
+    {"command": "python -m compileall -q study scripts", "result": "passed", "scope": "Python module compilation"},
+    {"command": ".venv/Scripts/python scripts/verify_study.py", "result": "passed", "report": "evidence/independent-reconciliation.json", "scope": "13,611 source rows; 13,543 canonical memberships/predictions/confidences; 2,035 held-out evaluations; exact inventories and source/split lineage"},
+    {"command": ".venv/Scripts/python scripts/train.py --output runtime/reproduced", "result": "passed", "scope": "Actual fresh training process using pinned dependencies"},
+    {"command": ".venv/Scripts/python scripts/check_reproduction.py runtime/reproduced", "result": "passed", "report": "evidence/reproduction.json", "scope": "All 13,543 predicted classes and probabilities reproduce, maximum probability difference 0"},
+    {"command": ".venv/Scripts/python scripts/verify_study.py --artifacts runtime/reproduced --report runtime/reproduced/independent.json", "result": "passed", "scope": "Independent reconciliation also passes for freshly reproduced artifacts"}
+  ],
+  "peer_review": "evidence/independent-review.json",
+  "actual_browser_review": "evidence/browser-review.json",
+  "pending_ci": {
+    "status": "Not locally executed; root will publish and inspect hosted workflow results.",
+    "configured": "Linux/Windows core matrix; Linux scientific retraining and verifier mutation suite; Chromium Playwright 1.58 on Ubuntu 24.04 with screenshots, actual report download and WebM recording."
+  },
+  "limitations": "Research-corpus qualification and bounded local software checks; no field accuracy, unseen acquisition-domain or production deployment claim."
+}

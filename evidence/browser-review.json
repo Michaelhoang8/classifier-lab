@@ -1,0 +1,25 @@
+{
+  "reviewed_on": "2026-11-29",
+  "method": "Actual running application through parent-agent CUA browser controls; no local Playwright execution.",
+  "url": "http://127.0.0.1:8899",
+  "passed": true,
+  "checks": [
+    "Seven-class matrix displays 2,035 held-out observations and 91.9% rounded accuracy.",
+    "DERMASON predicted SIRA selects the actual 38-row cohort; row 13590 displays Sira 85.4% against Dermason reference.",
+    "Decision contributions display Perimeter +3.093 and Shape Factor 1 -2.420 for row 13590.",
+    "Training scatter selection changes caption to 8,124 plotted specimens with Major/Minor Axis Length axes; separately selected source row 3864 retains its TEST label.",
+    "Untouched row 13590 hypothetical inputs return Sira 85.4%; editing Area immediately clears the previous prediction.",
+    "Report download succeeds with attachment headers; parsed downloaded object exactly equals live GET /api/study.",
+    "Mobile measurements and hypothetical inference remain usable at requested 390 by 844; document width 375px, no page overflow.",
+    "Mobile row 3864 hypothetical prediction is Bombay 100% with Minor Axis Length/Shape Factor 1 outside-training-range warnings.",
+    "No warning or error logs in the final mobile workflow."
+  ],
+  "download": {
+    "file": "evidence/browser-study-export.json",
+    "bytes": 31607,
+    "sha256": "160c40575309323dc0157a1a4005f84a6bf492a6311b4a3fa789838f60fe8ebe",
+    "comparison": "Exact parsed object parity with GET /api/study verified by parent after actual browser download."
+  },
+  "screenshots": "evidence/screenshots.json",
+  "limits": "Mobile is browser viewport emulation, not physical-device testing. Delayed-response unit probes are documented in the independent review; full browser race checks and WebM recording are authored for CI and were not locally executed."
+}

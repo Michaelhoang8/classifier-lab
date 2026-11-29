@@ -1,0 +1,18 @@
+* text=auto
+*.py text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.csv text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.yml text eol=lf
+*.txt text eol=lf
+dataset/raw/** -text
+dataset/raw/Dry_Bean_Dataset.txt -whitespace
+dataset/raw/CC-BY-4.0.txt -whitespace
+*.png -text
+*.jpg -text
+*.mp4 -text

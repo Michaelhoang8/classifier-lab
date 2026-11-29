@@ -1,0 +1,28 @@
+{
+  "retrieved_at": "2026-11-29T19:02:09.251485+00:00",
+  "publisher": "UCI Machine Learning Repository",
+  "dataset": "Dry Bean",
+  "doi": "10.24432/C50S4B",
+  "page": "https://archive.ics.uci.edu/dataset/602/dry+bean+dataset",
+  "download_url": "https://archive.ics.uci.edu/static/public/602/dry+bean+dataset.zip",
+  "zip_sha256": "0a64eff5be87f48c3dbbfc0a12a56c5d5b5167ef8e61cd45d69b3e7c7130c06f",
+  "zip_bytes": 4738776,
+  "license": "CC BY4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Murat Koklu and Ilker Ali Ozkan (2020), Dry Bean dataset, UCI. Associated paper DOI10.1016/j.compag.2020.105507.",
+  "files": {
+    "dataset/raw/CC-BY-4.0.txt": {
+      "bytes": 18657,
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    "dataset/raw/Dry_Bean_Dataset.arff": {
+      "bytes": 3813205,
+      "sha256": "b2a4a76a2aedfb8ed415adfc1bfc70b5f202cb00cb72e500766e364c14834014"
+    },
+    "dataset/raw/Dry_Bean_Dataset.txt": {
+      "bytes": 3339,
+      "sha256": "20413356adbeda9da589738cceb9387787970d8cfb41049f3b48c960c05b274d"
+    }
+  },
+  "scope": "Measured tabular morphology. Source bean photos are not supplied in this archive. Schematics must not be described as source photos."
+}
