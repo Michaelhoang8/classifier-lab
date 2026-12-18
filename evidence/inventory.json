@@ -93,18 +93,6 @@
       "hash_mode": "canonical-lf"
     },
     {
-      "file": "docs/INTERVIEW.md",
-      "bytes": 3246,
-      "sha256": "2a6ada711f0f24bee1f8276bfe7e275c3e9b7987d6a59247be5658b8c222a311",
-      "hash_mode": "canonical-lf"
-    },
-    {
-      "file": "docs/job-source.json",
-      "bytes": 1406,
-      "sha256": "ea419b6822dfa1eed0b0481d0768fd75525aae5fd14f354f51f00e34edcf0d00",
-      "hash_mode": "canonical-lf"
-    },
-    {
       "file": "docs/licenses/fraunces-OFL.txt",
       "bytes": 4391,
       "sha256": "bdf4c22802eaf804f998195871c6b8938aac2ac14b2d78a8bd66a6f1eced833b",

@@ -85,8 +85,6 @@ python -m venv .venv
 
 ## Job reference and scope
 
-The current [Numeris Data Scientist role, Toronto hybrid](https://jobs.lever.co/numeris/eea23681-5f52-4da0-b5d4-03c8a4e7d397), posted 2026-10-23 and verified 2026-11-29 through its official API, informed the emphasis on statistical/model evaluation, reproducible Python, testing and communicating findings. It specifies up to three years of related experience. This is morphology data, **not Numeris audience data**; probability calibration is distinct from survey calibration. [Source and mapping](docs/job-source.json) · [Interview guide](docs/INTERVIEW.md).
-
 This is a local research workbench, not a production classifier, deployment platform or agricultural certification. Original code uses [MIT](LICENSE); the UCI data and derived measurement records retain [CC BY 4.0](dataset/raw/CC-BY-4.0.txt), attributed to Murat Koklu and Ilker Ali Ozkan. [Provenance](docs/PROVENANCE.md) · [Architecture and trust boundaries](docs/ARCHITECTURE.md).
 
 The retained legacy package name is `portfolio`. Its original extraction came from [Portfolio Lab](https://github.com/Michaelhoang8/portfolio-lab) commit `ce14f2cf297c6dfbd5895b9138626b7e69530ec0`; the existing repository history is preserved and has not been backdated.

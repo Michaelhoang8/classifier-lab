@@ -51,4 +51,4 @@ The scientific verifier has seven mutation regressions, including deliberately r
 | Different platform probabilities | Compare stated tolerances and classifications; do not claim byte-reproducibility |
 | Empty matrix cell/filtered page | An explicit empty result is valid; no rows are invented |
 
-There are no paid APIs, credentials, production services or employer integrations to configure.
+There are no paid APIs, credentials, production services or external integrations to configure.
