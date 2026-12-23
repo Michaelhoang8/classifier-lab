@@ -83,7 +83,7 @@ python -m venv .venv
 
 37 Python tests include 21 retained legacy checks and 16 study/HTTP checks. Seven additional scientific-verifier mutation tests reject rehashed inconsistent artifacts and missing inventories. Five retained Node tests cover legacy file-import behaviour. CI is configured to run core checks on Linux/Windows, retrain and independently reconcile the study, and run Chromium regression/capture with Playwright 1.58.0 on Ubuntu 24.04. Browser CI saves actual screenshots, downloads and WebM recording as workflow artifacts; its execution status is separate from local CUA review. [Runbook](docs/RUNBOOK.md).
 
-## Job reference and scope
+## Scope
 
 This is a local research workbench, not a production classifier, deployment platform or agricultural certification. Original code uses [MIT](LICENSE); the UCI data and derived measurement records retain [CC BY 4.0](dataset/raw/CC-BY-4.0.txt), attributed to Murat Koklu and Ilker Ali Ozkan. [Provenance](docs/PROVENANCE.md) · [Architecture and trust boundaries](docs/ARCHITECTURE.md).
 
