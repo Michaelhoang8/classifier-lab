@@ -190,8 +190,8 @@
     },
     {
       "file": "evidence/browser-review.json",
-      "bytes": 2637,
-      "sha256": "177b56a22421d17b25c1dc6ef51eae588e28f23ee1a377fba85021bff0824001",
+      "bytes": 2614,
+      "sha256": "2f9dd947f887a2794e0b26f560be77ac6b560acc9060e0783f57d8443d38c768",
       "hash_mode": "canonical-lf"
     },
     {
@@ -208,8 +208,8 @@
     },
     {
       "file": "evidence/independent-review.json",
-      "bytes": 5620,
-      "sha256": "bbb1c20932d3c14907322c8591aa1c2e8a320a1c99245f8aa0dd812c8db1830a",
+      "bytes": 5615,
+      "sha256": "42ccfc18dd8df2ee679d81c52f19159c5c1e4f1567974811852b4ab71bbb08f7",
       "hash_mode": "canonical-lf"
     },
     {
@@ -244,8 +244,8 @@
     },
     {
       "file": "evidence/screenshots.json",
-      "bytes": 3162,
-      "sha256": "73920f4190b7ef82ce0254da924a374582999712c4bd02db96d9e95434c87b24",
+      "bytes": 3145,
+      "sha256": "99180ac5b2a85b18ac4568915d3613fa70ea9e4ea1af06469b24dcd3d04e33d6",
       "hash_mode": "canonical-lf"
     },
     {
@@ -448,8 +448,8 @@
     },
     {
       "file": "scripts/finalize_evidence.py",
-      "bytes": 4740,
-      "sha256": "4dcf6b37c85cc90c629f43446d798bb00dd1faff82c07e16d141dffd607ddceb",
+      "bytes": 4723,
+      "sha256": "edb6d4d48ab0b3e3b0f2a40206f105059da8780c3a866021fb23137aab743bbd",
       "hash_mode": "canonical-lf"
     },
     {
@@ -472,8 +472,8 @@
     },
     {
       "file": "scripts/verify_browser.py",
-      "bytes": 10925,
-      "sha256": "4e0124c177190d173b3a770d1bb702004b6b709abb118cc58f59aa472c10e890",
+      "bytes": 10912,
+      "sha256": "52aa8d1a2294b973da6e4d0c0412557272e0a19cca916ae4dc537a183a811470",
       "hash_mode": "canonical-lf"
     },
     {

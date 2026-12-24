@@ -34,7 +34,7 @@ node --test
 python check_js.py
 ```
 
-Core tests need no scientific packages. The independent/retraining CI job installs exact training requirements. Browser CI pins Ubuntu 24.04 and Playwright 1.58.0, starts its own server, exercises actual UI/downloads, tests delayed-response handling and records WebM. Its fixture response is used only for transport cancellation testing; screenshot model results come from genuine artifacts. Local CUA review and CI execution are recorded separately.
+Core tests need no scientific packages. The independent/retraining CI job installs exact training requirements. Browser CI pins Ubuntu 24.04 and Playwright 1.58.0, starts its own server, exercises actual UI/downloads, tests delayed-response handling and records WebM. Its fixture response is used only for transport cancellation testing; screenshot model results come from genuine artifacts. Local browser review and CI execution are recorded separately.
 
 The scientific verifier has seven mutation regressions, including deliberately rehashed mixed-source/split/prediction/confidence artifacts and missing inventories. These checks ensure a malformed bundle cannot obtain a successful reconciliation report simply by updating its file hashes. The core HTTP suite also checks a 1,001-digit integer returns 400, and `/api/study/export` returns exactly the normal study body with an attachment filename.
 

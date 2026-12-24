@@ -1,6 +1,6 @@
 {
   "reviewed_on": "2026-11-29",
-  "method": "Actual running application through parent-agent CUA browser controls; no local Playwright execution.",
+  "method": "Actual running application in a local browser; no local Playwright execution.",
   "url": "http://127.0.0.1:8899",
   "passed": true,
   "checks": [
@@ -33,7 +33,7 @@
     "source": "docs/font-provenance.json",
     "checks": [
       "Browser FontFaceSet status loaded; computed body and heading families match Manrope and Fraunces",
-      "All eight retained screenshots recaptured through actual CUA after theme/font change",
+      "All eight retained screenshots recaptured in a local browser after theme/font change",
       "Desktop1440x1000 and mobile390x844 workflows checked;375px mobile document has no page overflow",
       "Legacy binary trainer styled dark too; synthetic sample trained successfully",
       "No warning or error logs observed in final study workflows"

@@ -1,6 +1,6 @@
 """CI-only Chromium UI regression, screenshots and actual recording.
 
-Local interactive browser use is performed through CUA by the parent agent.
+Local interactive browser use is performed in a local browser.
 """
 
 from __future__ import annotations

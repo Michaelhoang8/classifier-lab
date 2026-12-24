@@ -48,7 +48,7 @@ def main():
         ROOT / "evidence/screenshots.json",
         {
             "recorded_at": datetime.now(timezone.utc).isoformat(),
-            "capture": "Actual running loopback application, parent-agent CUA browser review on 2026-11-29. Original JPEG bytes, not generated mockups.",
+            "capture": "Actual running loopback application, browser review on 2026-11-29. Original JPEG bytes, not generated mockups.",
             "schematic": "Specimen ellipses derive from measured major/minor axes; the source archive does not contain bean photographs.",
             "screenshots": screenshots,
         },

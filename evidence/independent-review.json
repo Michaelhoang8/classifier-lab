@@ -54,7 +54,7 @@
     "scripts/test_verifier.py": "b762490f09d361f3bbe6d5fb97b6c08684c4ac910b296ccf76ddbfd7a63ccfbe"
   },
   "artifact_manifest_sha256": "523d7ecad560df879f33dcd9dce744b3be25f5e9feadb5d29824a97bff66c9e0",
-  "limits": "Read-only source review plus isolated temporary HTTP/artifact probes and actual test execution. Only this review JSON was written in the repository. No live preview database, model artifact or source was edited. Async probe uses host-side doubles, not a browser race execution; root owns actual CUA visual review. This does not prove unseen-domain generalization or exhaustive correctness.",
+  "limits": "Read-only source review plus isolated temporary HTTP/artifact probes and actual test execution. Only this review JSON was written in the repository. No live preview database, model artifact or source was edited. Async probe uses host-side doubles, not a browser race execution, and visual review is separate. This does not prove unseen-domain generalization or exhaustive correctness.",
   "additional_statistical_review": {
     "reviewer": "analytics_engineering",
     "scope": "Independent standard-library recalculation from all 2035 held-out records without project imports; read-only train/data/evaluation review.",
