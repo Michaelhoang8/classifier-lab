@@ -19,3 +19,7 @@ dataset/raw/CC-BY-4.0.txt -whitespace
 *.webm -text
 *.ttf -text
 docs/licenses/* -text -whitespace
+*.webp -text
+*.woff2 -text
+*.gz -text
+homevalue/page/*-OFL.txt -text -whitespace

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who pays too much property tax?</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231c1d4e'/%3E%3Cpath d='M5 16L16 6l11 10v11H5z' fill='%233b3a86'/%3E%3Cpath d='M13 17h6v6h-6z' fill='%23ffd27a'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Urbanist;src:url(data:font/woff2;base64,@@TEXT@@) format("woff2");font-weight:100 900}
+:root{--night:#1c1d4e;--dusk:#4a2f78;--rose:#b9507f;--ink:#fff;--soft:#c9c6ee;--fair:#ffd98c;--over:#ff6a5e;--under:#6fd0ff;--line:#ffffff2b}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--night);font:450 18px/1.45 Urbanist,"Segoe UI",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--fair);outline-offset:3px}
+.town{position:relative;min-height:max(100vh,820px);background:linear-gradient(#15163f 0,#23235f 38%,#4a2f78 74%,#8c4180 100%);overflow:hidden}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+.say{position:relative;padding:40px clamp(18px,4vw,60px);width:min(620px,100%);pointer-events:none;min-height:inherit;display:flex;flex-direction:column}
+.say>*{pointer-events:auto}
+h1{font-weight:760;font-size:clamp(42px,5.6vw,84px);line-height:.95;letter-spacing:-.03em;margin:0}
+.say p{margin:18px 0 0;color:#e8e5ff;max-width:44ch}
+.how{display:grid;gap:8px;margin-top:28px;max-width:430px}
+.how button{display:grid;grid-template-columns:1fr auto;gap:0 14px;text-align:left;background:#15163fb0;border:2px solid var(--line);border-radius:14px;padding:11px 16px;line-height:1.25}
+.how b{font-weight:700;font-size:19px}.how span{color:var(--soft);font-size:16px}
+.how i{font-style:normal;grid-row:1/3;grid-column:2;align-self:center;font-weight:700;font-size:16px;color:var(--soft)}
+.how button[aria-pressed=true]{background:#fff;color:#1c1d4e;border-color:#fff}.how button[aria-pressed=true] span,.how button[aria-pressed=true] i{color:#5a5890}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px!important;font-size:16px}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;background:var(--c)}
+.card{position:absolute;right:clamp(14px,3vw,44px);bottom:32px;width:min(430px,calc(100% - 28px));background:#fff;color:#1c1d4e;border-radius:18px;padding:20px 22px 18px}
+.card h2{font-size:21px;line-height:1.2;margin:0 0 4px;letter-spacing:-.01em}
+.card p{margin:0 0 10px;color:#4c4b7e;font-size:16.5px;line-height:1.35}
+.card table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}
+.card th{text-align:right;font-weight:600;color:#6b6a9b;padding:3px 0;font-size:14.5px}.card th:first-child,.card td:first-child{text-align:left}
+.card td{border-top:1px solid #1c1d4e22;padding:6px 0;text-align:right}
+.day{background:#ffe6e1;color:#1c1d4e;padding:76px clamp(18px,4vw,60px) 80px}
+.in{max-width:1320px;margin:0 auto}
+.day h2{font-weight:760;font-size:clamp(34px,4.4vw,62px);line-height:1;letter-spacing:-.025em;margin:0;max-width:19ch}
+.two{display:grid;grid-template-columns:1fr 1.35fr;gap:30px 70px;align-items:center;margin-top:26px}
+.day p{margin:0 0 16px;max-width:56ch}
+#bars{width:100%;height:auto}#bars text{font-size:16px;fill:#4c4b7e}
+#tests{width:100%;border-collapse:collapse;margin-top:54px}
+#tests th{text-align:left;font-weight:700;padding:8px 14px 8px 0;color:#4c4b7e;vertical-align:bottom}#tests td{border-top:2px solid #1c1d4e22;padding:13px 14px 13px 0;font-variant-numeric:tabular-nums}
+#tests .ok{font-weight:750;color:#1a7a4a}#tests .no{font-weight:750;color:#c22e22}
+.fine{font-size:16px;color:#4c4b7e;margin-top:46px!important;max-width:100ch!important}
+@media(max-width:900px){.town{min-height:0}#map{position:relative;height:96vw;inset:auto}.say{padding-bottom:6px}.card{position:relative;right:auto;bottom:auto;margin:14px;width:auto}.two{grid-template-columns:1fr}#bars text{font-size:24px}.wide{overflow-x:auto}#tests{min-width:640px}}
+</style>
+</head>
+<body>
+<main>
+<section class="town"><div class="say"><h1>Who pays too much property tax?</h1><p id="lead"></p>
+<div class="how" id="how" role="group" aria-label="How homes are valued"></div>
+<p class="key"><span style="--c:var(--over)">Taxed too much</span><span style="--c:var(--fair)">About right</span><span style="--c:var(--under)">Taxed too little</span></p></div>
+<canvas id="map" role="img" aria-label="Map of homes sold in King County, Washington, coloured by whether each would be taxed fairly"></canvas>
+<aside class="card" id="card" aria-live="polite"></aside></section>
+<section class="day"><div class="in"><h2 id="h"></h2><div class="two"><div><p id="p1"></p><p id="p2"></p></div><svg id="bars" role="img" aria-label="Value compared with sale price for ten groups of homes from cheapest to dearest"></svg></div>
+<div class="wide"><table id="tests"><thead><tr><th>The three ways, by the tests assessors use</th><th>Typical miss (COD)<br>should be 15 or less</th><th>Tilt against cheap homes (PRD)<br>should be 0.98 to 1.03</th></tr></thead><tbody></tbody></table></div>
+<p class="fine">Data: 21,613 public home sales in King County, Washington, May 2014 to May 2015. The values here come from this project's three methods. They are not the county's own assessments, and say nothing about how the county does its work. The tax example collects 1% of all sale prices and splits it by value. “About right” is within 10% of fair. Homes are tested on sales that happened after every sale used to value them.</p></div></section>
+</main>
+<script>
+const D=@@DATA@@;
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',cash=v=>`$${Math.round(v).toLocaleString('en-CA')}`;
+const el=(p,n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.append(e);return e};
+const WAYS={one_rate:['One price per square foot','Same rate for every home'],formula:['A formula','Size, quality, age, view and area'],comparables:['Comparable sales','The 12 most similar homes sold nearby']},ORDER=Object.keys(WAYS);
+const LAT=0,LON=1,PRICE=2,SIZE=3,BEDS=4,BATHS=5,BUILT=6,GRADE=7,DATE=8,VALUE=9,PICK=12,ADJ=13;
+let way='one_rate',pick=0,spots=[],was=[],blend=1;
+$('lead').textContent=`Tax is split by what each home is said to be worth. Get the values wrong and some people pay for others. Every light is one of ${D.homes.toLocaleString('en-CA')} homes that sold for a known price.`;
+const ratio=(h,w)=>h[VALUE+ORDER.indexOf(w)]/h[PRICE]/D.studies[w].median;
+const mix=(a,b,f)=>a.map((v,i)=>v+(b[i]-v)*f);
+const colour=r=>{const f=Math.max(-1,Math.min(1,Math.log2(r)/.55));return Math.abs(Math.log2(r))<.14?[255,217,140]:f>0?mix([255,190,120],[255,86,76],f):mix([190,225,235],[80,190,255],-f)};
+const cv=$('map'),g=cv.getContext('2d'),TOWNS=[['Seattle',47.612,-122.352],['Bellevue',47.6,-122.176],['Redmond',47.69,-122.1],['Renton',47.474,-122.2],['Kent',47.372,-122.225],['Federal Way',47.306,-122.345],['Vashon Island',47.42,-122.462],['Issaquah',47.523,-122.02],['Enumclaw',47.195,-121.985],['North Bend',47.478,-121.76],['Shoreline',47.764,-122.345]];
+const small=()=>innerWidth<=900;let P,W,H;
+function place(){W=cv.clientWidth;H=cv.clientHeight;const d=Math.min(2,devicePixelRatio||1);cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
+  const x0=-122.53,x1=-121.7,y0=47.15,y1=47.79,k=Math.min((small()?W:W*.66)/((x1-x0)*.675),H*(small()?.96:.93)/(y1-y0)),cx=small()?W/2:W*.655,cy=H*.5;
+  P=(la,lo)=>[cx+(lo-(x0+x1)/2)*.675*k,cy-(la-(y0+y1)/2)*k];spots=D.tests.map(h=>P(h[LAT],h[LON]))}
+function draw(){g.clearRect(0,0,W,H);const s=small()?2.2:3.1;
+  D.tests.forEach((h,i)=>{const [x,y]=spots[i],c=mix(was[i]??colour(ratio(h,way)),colour(ratio(h,way)),blend);g.fillStyle=`rgba(${c.map(Math.round)},.1)`;g.fillRect(x-s*2,y-s*2,s*4,s*4);g.fillStyle=`rgba(${c.map(Math.round)},.92)`;g.fillRect(x-s/2,y-s/2,s,s)});
+  g.font=`600 ${small()?12:15}px Urbanist,sans-serif`;g.textAlign='center';g.lineWidth=4;g.strokeStyle='#1c1d4ecc';g.fillStyle='#e6e3ff';for(const [n,la,lo] of TOWNS){if(small()&&['Shoreline','Vashon Island','Redmond','Renton'].includes(n))continue;const [x,y]=P(la,lo);g.strokeText(n,x,y);g.fillText(n,x,y)}
+  const h=D.tests[pick],[x,y]=spots[pick];if(way=='comparables')h[PICK].forEach(k=>{const t=D.sales[k],[a,b]=P(t[LAT],t[LON]);g.strokeStyle='#fff';g.lineWidth=1.6;g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(a,b,4,0,7);g.fill()});
+  g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.arc(x,y,12,0,7);g.stroke()}
+function card(){const h=D.tests[pick],v=h[VALUE+ORDER.indexOf(way)],S=D.studies[way],share=.01*D.tests.reduce((a,t)=>a+t[PRICE],0),all=D.tests.reduce((a,t)=>a+t[VALUE+ORDER.indexOf(way)],0),tax=share*v/all,fair=.01*h[PRICE],c=$('card');c.innerHTML='<h2></h2><p></p><p></p>';
+  c.children[0].textContent=`${h[BEDS]} bedrooms, ${h[SIZE].toLocaleString('en-CA')} square feet, built ${h[BUILT]}`;c.children[1].textContent=`Sold for ${cash(h[PRICE])}. This way values it at ${cash(v)}.`;
+  const more=tax-fair;c.children[2].innerHTML=`Tax ${cash(tax)} a year, <b style="color:${more>fair*.1?'#c22e22':more<-fair*.1?'#0b6fa8':'#1a7a4a'}">${Math.abs(more)<fair*.1?`about its fair share`:`${cash(Math.abs(more))} ${more>0?'too much':'too little'}`}</b>.`;
+  if(way=='comparables'){const t=document.createElement('table');t.innerHTML='<thead><tr><th>Most similar sales</th><th>Sold for</th><th>As if it were this home</th></tr></thead><tbody></tbody>';h[PICK].forEach((k,i)=>{const s=D.sales[k],r=t.tBodies[0].insertRow();[`${s[SIZE].toLocaleString('en-CA')} sq ft, ${s[BUILT]}`,cash(s[PRICE]),cash(h[ADJ][i])].forEach(x=>r.insertCell().textContent=x)});c.append(t)}}
+function bars(){const s=$('bars'),w=small()?680:820,hh=small()?560:430,L=small()?86:70,B=hh-(small()?84:62),S=D.studies[way];s.replaceChildren();s.setAttribute('viewBox',`0 0 ${w} ${hh}`);const Y=v=>B-(v-.6)/.65*(B-20),bw=(w-L-6)/10;
+  for(const v of [.6,.8,1,1.2]){el(s,'path',{d:`M${L} ${Y(v)}H${w}`,stroke:'#1c1d4e','stroke-opacity':v==1?.8:.15,'stroke-width':v==1?2.5:1});el(s,'text',{x:L-10,y:Y(v)+5,'text-anchor':'end'},v==1?'Fair':`${v>1?'+':'−'}${Math.round(Math.abs(v-1)*100)}%`)}
+  S.groups.forEach((v,i)=>{const c=colour(v).map(x=>Math.round(x*.93)),t=Math.min(Y(v),Y(1));el(s,'rect',{x:L+i*bw+5,y:t,width:bw-10,height:Math.max(3,Math.abs(Y(v)-Y(1))),fill:`rgb(${c})`,stroke:'#1c1d4e','stroke-width':1.5});if(!small()||i%3==0)el(s,'text',{x:L+(i+.5)*bw,y:B+(small()?34:24),'text-anchor':'middle'},S.group_price[i]<1e6?`$${Math.round(S.group_price[i]/1000)}k`:`$${(S.group_price[i]/1e6).toFixed(1)}M`)});
+  el(s,'text',{x:(L+w)/2,y:hh-8,'text-anchor':'middle'},'Typical price in each tenth of homes, cheapest to dearest')}
+function words(){const S=D.studies[way],lo=S.extra[0],hi=S.extra[9],t=S.groups[0]-1;
+  $('h').textContent={one_rate:'One rate for everyone taxes the cheapest homes most',formula:'A good formula removes most of the tilt',comparables:'Comparable sales come closest to fair'}[way];
+  $('p1').textContent=`Homes in the cheapest tenth are valued ${Math.round(Math.abs(t)*100)}% too ${t>0?'high':'low'} compared with the typical home. The dearest tenth are valued ${Math.round(Math.abs(S.groups[9]-1)*100)}% too ${S.groups[9]>1?'high':'low'}.`;
+  $('p2').textContent=`With a 1% tax, that costs each of the cheapest homes about ${cash(Math.abs(lo))} a year ${lo>0?'more':'less'} than its share, and ${hi<0?'saves':'costs'} each of the dearest ${cash(Math.abs(hi))}.`}
+let run;function go(w){if(w==way)return;was=D.tests.map(h=>colour(ratio(h,way)));way=w;[...$('how').children].forEach((b,i)=>b.setAttribute('aria-pressed',ORDER[i]==w));card();bars();words();cancelAnimationFrame(run);const t0=performance.now(),still=matchMedia('(prefers-reduced-motion:reduce)').matches,f=t=>{blend=still?1:Math.min(1,(t-t0)/700);draw();if(blend<1)run=requestAnimationFrame(f)};run=requestAnimationFrame(f)}
+ORDER.forEach(w=>{const b=document.createElement('button'),off=D.tests.filter(h=>Math.abs(ratio(h,w)-1)>.1).length/D.homes;b.innerHTML='<b></b><span></span><i></i>';b.children[0].textContent=WAYS[w][0];b.children[1].textContent=WAYS[w][1];b.children[2].textContent=`${Math.round((1-off)*100)}% right`;b.setAttribute('aria-pressed',w==way);b.onclick=()=>go(w);$('how').append(b);
+  const S=D.studies[w],r=$('tests').tBodies[0].insertRow();r.insertCell().textContent=WAYS[w][0];const a=r.insertCell(),c=r.insertCell();a.textContent=S.cod.toFixed(1);a.className=S.cod<=15?'ok':'no';c.textContent=S.prd.toFixed(3);c.className=S.prd<=1.03&&S.prd>=.98?'ok':'no'});
+cv.onclick=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=1e9;spots.forEach(([a,c],i)=>{const d=(a-x)**2+(c-y)**2;if(d<b){b=d;pick=i}});draw();card()};
+pick=D.tests.findIndex(h=>h[PRICE]<270000&&h[PRICE]>240000&&h[SIZE]>1500&&ratio(h,'one_rate')>1.25&&Math.abs(ratio(h,'comparables')-1)<.04&&h[LAT]<47.45&&h[LAT]>47.35);if(pick<0)pick=0;
+(async()=>{try{await document.fonts.load('600 15px Urbanist')}catch{}place();draw();card();bars();words()})();
+addEventListener('resize',()=>{place();draw();bars()});
+</script>
+</body>
+</html>

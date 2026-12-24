@@ -37,6 +37,8 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install -r requirements-training.txt
+      - run: python -m unittest tests.test_homevalue -v
+      - run: python -m homevalue.build && git diff --exit-code homevalue/study.json
       - run: python scripts/verify_study.py
       - run: python scripts/test_verifier.py
       - run: python scripts/test_reproduction.py
