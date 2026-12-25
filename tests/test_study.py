@@ -11,8 +11,8 @@ from http.client import HTTPConnection
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 
-from portfolio.db import initialize
-from portfolio.server import handler_for
+from workbench.db import initialize
+from workbench.server import handler_for
 from study.data import ROOT, FEATURES, CLASSES, read_source, prepare, fingerprint
 from study.evaluation import evaluate
 from study.inference import predict, validate_model, softmax
@@ -306,7 +306,7 @@ class StudyHTTPTests(unittest.TestCase):
                     ("/api/study/plot?x=Area&y=AspectRation", 200),
                     ("/artifacts/model.json", 404),
                     ("/dataset/raw/Dry_Bean_Dataset.arff", 404),
-                    ("/legacy", 200),
+                    ("/trainer", 200),
                 ]:
                     connection = HTTPConnection(*server.server_address, timeout=5)
                     connection.request("GET", path)
@@ -349,7 +349,7 @@ class StudyHTTPTests(unittest.TestCase):
                         body,
                         {
                             "Content-Type": "application/json",
-                            "X-Portfolio-Client": "browser",
+                            "X-Workbench-Client": "browser",
                         },
                     )
                     response = connection.getresponse()

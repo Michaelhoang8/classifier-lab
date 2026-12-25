@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Classifier Lab</title>
+    <meta name="theme-color" content="#137a42" />
+    <link
+      rel="preload"
+      href="/fonts/onest-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/corben-latin-700-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/study.css" />
+    <script type="module" src="/study.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div>
+        <span class="eyebrow">13,611 beans, sorted by shape</span>
+        <h1>Bean sorter</h1>
+      </div>
+      <div class="dataset-title">
+        <strong>Seven kinds of bean</strong
+        ><span>16 measurements each</span
+        ><a href="/trainer">Try your own CSV</a>
+      </div>
+    </header>
+    <nav class="sections" aria-label="Study views">
+      <button data-view="matrix" aria-pressed="true">What it mixes up</button
+      ><button data-view="measurements" aria-pressed="false">
+        Shapes</button
+      ><button data-view="reliability" aria-pressed="false">How sure is it?</button
+      ><button data-view="method" aria-pressed="false">How it was tested</button
+      ><a href="/api/study/export" download="classifier-lab-study.json"
+        >Download study</a
+      >
+    </nav>
+    <p id="status" role="status">Loading the beans…</p>
+    <main class="workspace">
+      <section class="study-area">
+        <div class="study-heading">
+          <div>
+            <span class="eyebrow" id="view-split-label">Beans it had never seen</span>
+            <h2 id="view-title">What it mixes up</h2>
+          </div>
+          <p id="test-summary"></p>
+        </div>
+        <section id="matrix-view">
+          <div class="matrix-caption">
+            <span>Down: what each bean really is</span
+            ><span>Across: what the computer said</span>
+          </div>
+          <div
+            id="matrix"
+            class="matrix"
+            aria-label="Held-out confusion matrix"
+          ></div>
+          <div class="chart-caption">
+            <span id="matrix-note">Pick a square to see its beans.</span
+            ><button id="clear-cell">Show all</button>
+          </div>
+        </section>
+        <section id="measurements-view" hidden>
+          <div class="axis-controls">
+            <label>Across<select id="x-axis"></select></label
+            ><label>Up<select id="y-axis"></select></label
+            ><label
+              >Beans<select id="plot-split">
+                <option value="test">Never seen</option>
+                <option value="train">Used for teaching</option>
+                <option value="tuning">Used for settings</option>
+                <option value="calibration">Used to adjust its sureness</option>
+              </select></label
+            >
+          </div>
+          <div class="scatter-wrap">
+            <canvas
+              id="scatter"
+              aria-label="Measured feature scatter plot; specimens also available in the table"
+              role="img"
+            ></canvas>
+          </div>
+          <div id="scatter-legend" class="legend"></div>
+          <p class="chart-caption">
+            Pick a dot to see that bean. A ring means the computer got it wrong.
+          </p>
+        </section>
+        <section id="reliability-view" hidden>
+          <h3>When it says 80% sure, is it right 80% of the time?</h3>
+          <svg
+            id="reliability"
+            viewBox="0 0 700 390"
+            role="img"
+            aria-label="Confidence reliability curve"
+          ></svg>
+          <p id="calibration-finding" class="finding"></p>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Accuracy</th>
+                  <th>Macro F1</th>
+                  <th>Log loss</th>
+                  <th>Brier</th>
+                  <th>ECE</th>
+                </tr>
+              </thead>
+              <tbody id="model-metrics"></tbody>
+            </table>
+          </div>
+          <h3>What if it only decides when it’s sure?</h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>At least this sure</th>
+                  <th>Beans decided</th>
+                  <th>Share</th>
+                  <th>Mistakes</th>
+                  <th>Mistake rate</th>
+                </tr>
+              </thead>
+              <tbody id="risk-table"></tbody>
+            </table>
+          </div>
+          <p class="fine">
+            Log loss, Brier and ECE all measure how far its “sure” is from the truth. Lower is better.
+          </p>
+        </section>
+        <section id="method-view" hidden>
+          <h3>No bean is used twice</h3>
+          <div id="split-strip" class="split-strip"></div>
+          <dl id="method-fields" class="method-fields"></dl>
+          <h3>Small beans and big beans</h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Measurement</th>
+                  <th>Quarter</th>
+                  <th>Beans</th>
+                  <th>Accuracy</th>
+                  <th>Log loss</th>
+                </tr>
+              </thead>
+              <tbody id="cohorts"></tbody>
+            </table>
+          </div>
+          <p class="fine">
+            The data doesn’t say which farm or camera each bean came from, so beans from somewhere new could be harder.
+          </p>
+        </section>
+        <section class="specimen-table-section">
+          <div class="table-heading">
+            <h3>Beans <span id="row-count"></span></h3>
+            <label
+              ><input id="errors-only" type="checkbox" /> Mistakes only</label
+            >
+          </div>
+          <div class="table-scroll">
+            <table class="specimens">
+              <thead>
+                <tr>
+                  <th>Bean</th>
+                  <th>Really</th>
+                  <th>Computer said</th>
+                  <th>How sure</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody id="records"></tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <span id="page-info"></span>
+            <div>
+              <button id="previous">Previous</button
+              ><button id="next">Next</button>
+            </div>
+          </div>
+        </section>
+      </section>
+      <aside class="specimen" aria-label="Selected bean">
+        <div class="specimen-heading">
+          <span id="specimen-record" class="eyebrow">Bean</span
+          ><span id="specimen-split"></span>
+        </div>
+        <h2 id="specimen-name">—</h2>
+        <svg
+          id="specimen-shape"
+          viewBox="0 0 340 260"
+          role="img"
+          aria-label="Schematic of measured major and minor axes"
+        ></svg>
+        <p class="schematic-note">
+          Drawn from its length and width. Not a photo.
+        </p>
+        <div id="specimen-result"></div>
+        <h3>What it thought</h3>
+        <div id="probabilities"></div>
+        <details>
+          <summary>Why it chose that</summary>
+          <p class="fine">
+            What pushed it towards its first choice over its second.
+          </p>
+          <div id="contributions"></div>
+          <p id="margin-check" class="fine"></p>
+        </details>
+        <details>
+          <summary>Most similar beans it learned from</summary>
+          <p class="fine">
+            Smaller numbers are closer matches.
+          </p>
+          <div id="neighbours"></div>
+        </details>
+        <details>
+          <summary>All measurements</summary>
+          <dl id="measurements"></dl>
+        </details>
+        <button id="try-values">Change its measurements</button>
+      </aside>
+    </main>
+    <footer>
+      <span
+        ><a href="https://archive.ics.uci.edu/dataset/602/dry+bean+dataset"
+          >Dry Bean / UCI</a
+        >
+        · Koklu &amp; Ozkan, 2020 · CC BY 4.0</span
+      ><span id="source-digest"></span>
+    </footer>
+    <dialog id="edit-dialog">
+      <div class="dialog-heading">
+        <h2>Make up a bean</h2>
+        <button id="close-edit" aria-label="Close">
+          Close
+        </button>
+      </div>
+      <p class="fine">
+        Change any number and ask again. The measurements depend on each other, so some mixes couldn’t be a real bean.
+      </p>
+      <form id="edit-form">
+        <div id="edit-fields" class="edit-fields"></div>
+        <button type="submit">What is it?</button>
+      </form>
+      <div id="edited-result" role="status"></div>
+    </dialog>
+  </body>
+</html>

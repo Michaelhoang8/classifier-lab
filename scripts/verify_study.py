@@ -261,7 +261,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--artifacts", type=Path, default=ROOT / "artifacts")
     parser.add_argument(
-        "--report", type=Path, default=ROOT / "evidence/independent-reconciliation.json"
+        "--report", type=Path, default=ROOT / "artifacts/second-check.json"
     )
     args = parser.parse_args()
     verify(args.artifacts, args.report)

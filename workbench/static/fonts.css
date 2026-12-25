@@ -1,0 +1,18 @@
+@font-face {
+  font-family: Corben;
+  src: url("/fonts/corben-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Onest;
+  src: url("/fonts/onest-latin-500-normal.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Onest;
+  src: url("/fonts/onest-latin-700-normal.woff2") format("woff2");
+  font-weight: 600 900;
+  font-display: swap;
+}

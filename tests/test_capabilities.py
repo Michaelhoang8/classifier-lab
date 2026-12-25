@@ -6,9 +6,9 @@ import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
-from portfolio import capabilities as c, data_apps as d, ml_apps as ml
-from portfolio.db import initialize, connect, SCHEMA
-from portfolio.validation import ValidationError, NotFoundError
+from workbench import capabilities as c, data_apps as d, ml_apps as ml
+from workbench.db import initialize, connect, SCHEMA
+from workbench.validation import ValidationError, NotFoundError
 
 def enhanced(path, data, function):
     return c.enrich(path, data, function(data))

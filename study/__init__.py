@@ -1,1 +1,1 @@
-"""Reproducible multiclass morphology study; legacy binary trainer is separate."""
+"""Reproducible multiclass morphology study; binary CSV trainer is separate."""

@@ -1,7 +1,4 @@
-"""CI-only Chromium UI regression, screenshots and actual recording.
-
-Local interactive browser use is performed in a local browser.
-"""
+"""Uses the bean sorter like a person would, and saves screenshots to runtime/browser."""
 
 from __future__ import annotations
 import json
@@ -63,18 +60,18 @@ def main():
             checks.append("qualified_matrix_49_cells_and2035_test_rows")
             page.screenshot(path=str(OUTPUT / "confusion-matrix.png"), full_page=True)
             page.get_by_role(
-                "button", name="DERMASON predicted SIRA: 38 specimens", exact=True
+                "button", name="DERMASON called SIRA: 38 beans", exact=True
             ).click()
             expect(page.locator("#row-count")).to_have_text("38")
             expect(page.locator("#specimen-name")).to_have_text("Dermason")
             expect(page.locator("#specimen-result")).to_contain_text(
-                "Does not match reference"
+                "Wrong"
             )
             expect(page.locator("#records tr")).to_have_count(15)
             checks.append(
                 "actual38_record_error_cohort_and_reference_prediction_distinction"
             )
-            page.get_by_text("Decision contributions", exact=True).click()
+            page.get_by_text("Why it chose that", exact=True).click()
             expect(page.locator("#contributions .contribution")).to_have_count(16)
             expect(page.locator("#margin-check")).to_contain_text("logit margin")
             page.screenshot(
@@ -87,15 +84,15 @@ def main():
             expect(page.locator("#page-info")).to_have_text("1–15 / 38")
             checks.append("cohort_pagination_preserves_filter")
 
-            page.get_by_role("button", name="Reliability", exact=True).click()
+            page.get_by_role("button", name="How sure is it?", exact=True).click()
             expect(page.locator("#calibration-finding")).to_contain_text(
-                "did not improve"
+                "very slightly worse"
             )
             expect(page.locator("#model-metrics tr")).to_have_count(4)
             expect(page.locator("#risk-table tr")).to_have_count(8)
             page.screenshot(path=str(OUTPUT / "reliability.png"), full_page=True)
             checks.append("calibration_worsening_and_all_comparators_visible")
-            page.get_by_role("button", name="Measurements", exact=True).click()
+            page.get_by_role("button", name="Shapes", exact=True).click()
             expect(page.locator("#scatter")).to_be_visible()
             page.locator("#x-axis").select_option("Solidity")
             with page.expect_response(
@@ -103,9 +100,9 @@ def main():
             ) as plot_response:
                 page.locator("#plot-split").select_option("train")
             assert len(plot_response.value.json()["points"]) == 8124
-            expect(page.locator("#view-split-label")).to_have_text("TRAINING SPLIT")
+            expect(page.locator("#view-split-label")).to_have_text("Used for teaching")
             expect(page.locator("#test-summary")).to_contain_text(
-                "8,124 plotted specimens"
+                "8,124 beans"
             )
             page.screenshot(path=str(OUTPUT / "measurements.png"), full_page=True)
             checks.append("actual_training_measurement_plot_has8124_points")
@@ -114,12 +111,12 @@ def main():
             expect(page.locator("#edit-fields input")).to_have_count(16)
             page.locator("#edit-form button[type=submit]").click()
             expect(page.locator("#edited-result")).to_contain_text(
-                "Hypothetical prediction"
+                "It says"
             )
             page.locator("input[name=Area]").fill("100000000")
             page.locator("#edit-form button[type=submit]").click()
             expect(page.locator("#edited-result")).to_contain_text(
-                "Outside training range:"
+                "It never saw a bean with this"
             )
             page.screenshot(path=str(OUTPUT / "hypothetical.png"), full_page=True)
             checks.append("bounded_hypothetical_inference_and_outside_range_warning")
@@ -157,7 +154,7 @@ def main():
                 "**/api/study/records?*", lambda route: delayed_lists.append(route)
             )
             page.get_by_role(
-                "button", name="DERMASON predicted SIRA: 38 specimens", exact=True
+                "button", name="DERMASON called SIRA: 38 beans", exact=True
             ).click()
             for _ in range(50):
                 if delayed_lists:
@@ -165,7 +162,7 @@ def main():
                 page.wait_for_timeout(20)
             assert len(delayed_lists) == 1
             page.locator("[data-view=measurements]").click()
-            page.get_by_text("Nearest training specimens", exact=True).click()
+            page.get_by_text("Most similar beans it learned from", exact=True).click()
             next_id = (
                 page.locator("#neighbours button")
                 .first.inner_text()
@@ -175,7 +172,7 @@ def main():
             )
             page.locator("#neighbours button").first.click()
             expect(page.locator("#status")).to_contain_text(
-                f"Source row {next_id} · train split"
+                f"Bean {next_id}"
             )
             held = delayed_lists[0]
             real_result = context.request.get(held.request.url)
@@ -188,7 +185,7 @@ def main():
                 )
             page.wait_for_timeout(100)
             expect(page.locator("#status")).to_contain_text(
-                f"Source row {next_id} · train split"
+                f"Bean {next_id}"
             )
             page.unroute("**/api/study/records?*")
             checks.append(

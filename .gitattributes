@@ -23,3 +23,7 @@ docs/licenses/* -text -whitespace
 *.woff2 -text
 *.gz -text
 homevalue/page/*-OFL.txt -text -whitespace
+*.woff2 binary
+*.webp binary
+*OFL.txt -text -whitespace
+beans/index.html linguist-generated

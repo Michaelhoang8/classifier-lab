@@ -1,6 +1,46 @@
 # Classifier Lab
 
-Two studies that show where a model is wrong, and who that hurts. One values homes for property tax. The other sorts beans by shape.
+<img src="docs/screenshots/beans.webp" alt="Two thousand beans in seven coloured piles. As a slider moves, the beans the computer isn't sure about go to a last pile for a person, and the wrong ones nearly vanish" width="100%">
+
+**Two studies of where a computer gets it wrong, and what to do about it. One sorts beans. The other values homes for property tax.**
+
+Download the repo and open either page in a browser. Nothing to install.
+
+## Spill the beans
+
+**Open [`beans/index.html`](beans/index.html).** A computer sorts 2,035 real beans into seven kinds by their shape, and gets 165 wrong. What if it asked a person when it wasn't sure? Move the slider and see.
+
+| It decides alone when it's… | A person sorts | Mistakes left |
+|---|---:|---:|
+| always | none | 165 |
+| at least 70% sure | 11% | 69 |
+| **at least 80% sure** | **17%** | **40** |
+| at least 90% sure | 26% | 16 |
+
+I picked the 80% line using other beans, then tried it on these. It assumes the person gets theirs right, and you can test that yourself: the page hands you ten beans the computer couldn't decide on.
+
+### The full sorter
+
+![Each kind of bean against what the computer called it. Most mistakes are Dermason and Sira beans swapped for each other](docs/screenshots/sorter.webp)
+
+`python run.py` opens a bigger tool at <http://127.0.0.1:8899> (Python 3.11 or newer, nothing else). Look at any bean, see why the computer chose what it did, find the most similar beans it learned from, or make up your own. You can also train a yes/no sorter on your own CSV.
+
+![Every bean plotted by shape, coloured by kind](docs/screenshots/shapes.webp)
+
+<details>
+<summary>How it was tested, and its limits</summary>
+
+- 13,611 beans were measured; 68 exact repeats were left out so the same bean can't be in two groups. 8,124 taught it, 2,031 chose its settings, 1,353 were for adjusting how sure it says it is, and 2,035 were kept for the test.
+
+| | Right | Macro F1 | Log loss (lower is better) |
+|---|---:|---:|---:|
+| Always guess the commonest kind | 26.1% | 0.059 | 1.834 |
+| **The sorter** (logistic regression) | **91.9%** | **0.932** | **0.212** |
+| A random forest, to compare | 91.8% | 0.928 | 0.260 |
+
+- Adjusting its sureness made it very slightly worse on new beans, and the page says so.
+- The data doesn't say which farm or camera each bean came from, so beans from somewhere new could be harder. [More on the method](docs/METHOD.md).
+</details>
 
 ## Who pays too much property tax?
 
@@ -26,93 +66,18 @@ With one flat rate, the cheapest tenth of homes is valued 19% too high and the d
 - These are this project's values, not the county's own assessments. Sales data: "House Sales in King County, USA", May 2014 to May 2015, public domain (CC0).
 </details>
 
-## Sorting beans
+## Checking it
 
-A reproducible multiclass study of **13,611 real dry-bean measurements** from UCI. Inspect the confusion matrix, individual errors, exact linear decision contributions, training neighbours and probability calibration. The browser runs against qualified, hash-bound artifacts; no model training or paid API is needed to explore them.
-
-The interface uses a dark plum palette, Fraunces display type, Manrope text and JetBrains Mono measurements. All fonts are bundled locally with their [licences and exact upstream hashes](docs/font-provenance.json).
-
-![Running confusion-matrix workbench](docs/screenshots/confusion-matrix.jpg)
-
-## Run
+- 44 Python tests and 17 JavaScript tests, on Linux and Windows.
+- `scripts/verify_study.py` works the whole bean study out again with SciPy and scikit-learn, sharing none of this project's code. CI also retrains it from scratch and compares.
+- A browser plays the bean page at computer and phone size, and clicks through the full sorter.
 
 ```sh
-python run.py --port 8899
-```
-
-Open <http://127.0.0.1:8899>. Python 3.11+; the app itself uses only the standard library. Node 22+ is needed for frontend checks; optional training dependencies are pinned separately. The original binary CSV trainer remains at **/legacy**, with its API and tests preserved.
-
-## Inspect actual results
-
-| Error cohort | Decision decomposition |
-| --- | --- |
-| ![Actual Dermason to Sira errors](docs/screenshots/error-cohort.jpg) | ![Exact linear contributions](docs/screenshots/decision-contributions.jpg) |
-
-| Measurements | Calibration |
-| --- | --- |
-| ![Real morphology measurements](docs/screenshots/measurements.jpg) | ![Held-out reliability results](docs/screenshots/reliability.jpg) |
-
-[Hypothetical input](docs/screenshots/hypothetical.jpg) · [Mobile measurements](docs/screenshots/mobile.jpg) · [Mobile inference](docs/screenshots/mobile-prediction.jpg). These are screenshots of the running app. The specimen outline is a **measured-axis schematic**, not an original bean photograph; the source archive contains tabular measurements, not photographs.
-
-[Watch the running workflow](docs/recordings/workflow.webm). This unedited Chromium recording comes from the [successful browser CI run](https://github.com/Michaelhoang8/classifier-lab/actions/runs/46303666441), which passed 23 interaction, responsive-layout and delayed-response checks. It is an automated demonstration, with [capture provenance](evidence/recording.json) and [executed results](evidence/browser-ci.json).
-
-- Click a matrix cell to inspect its exact held-out source rows. Dermason predicted as Sira contains 38 test errors.
-- Select a specimen to compare its reference/predicted cultivar and all seven probabilities.
-- Expand **Decision contributions** for an exact winner-versus-runner logit decomposition. It is not causal feature importance.
-- Inspect nearest **training** specimens using standardized Euclidean distance, excluding the same numeric group.
-- Change the scatter axes and split; plotted counts and headings follow the selected partition.
-- Inspect raw/calibrated reliability, comparator metrics, confidence coverage and training-defined measurement cohorts.
-- Edit all 16 measurements for a clearly labeled hypothetical prediction. Outside-training-range values are flagged; coupled geometric features can become physically inconsistent.
-
-## Measured held-out results
-
-Exact duplicate feature vectors are grouped before splitting. The earliest source row represents each group: **13,543 unique groups**, with 68 repeated rows excluded. All original rows and group membership remain traceable.
-
-| Partition | Unique specimens | Use |
-| --- | ---: | --- |
-| Training | 8,124 | Fit scaler and model coefficients |
-| Tuning | 2,031 | Select logistic C from 0.1, 1 and 10 by log loss |
-| Calibration | 1,353 | Fit one positive temperature |
-| Test | 2,035 | Frozen final evaluation only |
-
-| Model | Accuracy | Macro F1 | Log loss | Brier |
-| --- | ---: | ---: | ---: | ---: |
-| Training-prior baseline | 26.14% | 0.0592 | 1.83448 | 0.82697 |
-| Logistic, raw | **91.89%** | **0.9318** | **0.21183** | **0.11550** |
-| Logistic, temperature calibrated | 91.89% | 0.9318 | 0.21239 | 0.11565 |
-| Random forest comparator | 91.79% | 0.9277 | 0.25953 | 0.11659 |
-
-The primary family was prespecified as interpretable multinomial logistic regression. C=10 won on tuning loss. Temperature 1.038 was fitted on the separate calibration partition. **Calibration slightly worsened held-out log loss and ECE**; this is retained and displayed, rather than selecting a new procedure after seeing the test result. Temperature scaling leaves the winning class unchanged.
-
-The study reports ten-bin confidence ECE, per-class metrics, risk/coverage and 300 deterministic stratified bootstrap resamples. Intervals are conditional on this corpus/class composition. No farm, camera or acquisition-batch IDs are supplied, so exact-duplicate isolation does not establish performance on a new collection process. [Method and limitations](docs/METHOD.md).
-
-## Evidence and reproducibility
-
-- [Original UCI provenance and hashes](dataset/provenance.json), [source ARFF](dataset/raw/Dry_Bean_Dataset.arff), [publisher description](dataset/raw/Dry_Bean_Dataset.txt).
-- [Model coefficients, scaler and training/calibration row IDs](artifacts/model.json), [complete study](artifacts/study.json), [all unique records and predictions](artifacts/records.jsonl), [artifact manifest](artifacts/manifest.json).
-- [Independent reconciliation](evidence/independent-reconciliation.json): SciPy's ARFF parser, NumPy grouping/scaling/softmax and sklearn metrics; **no project helper imported**. All 13,543 memberships and predictions agree.
-- [Fresh-process reproduction](evidence/reproduction.json): all probabilities reproduced exactly on the recorded local environment. CI allows small documented floating-point differences across platforms.
-- [Linux reproduction](evidence/linux-reproduction.json): all 13,543 classifications agree, with a maximum probability difference of 0.000110505; [independent Linux verification](evidence/linux-independent.json) reconciles the retrained artifact set. The [runbook](docs/RUNBOOK.md) explains the measured cross-platform tolerance.
-- [Actual browser review and saved report](evidence/browser-review.json), [screenshot provenance](evidence/screenshots.json), [independent boundary review](evidence/independent-review.json), [local validation](evidence/validation.json) and [file inventory](evidence/inventory.json).
-
-```sh
-python -m unittest discover -s tests -v
+python -m unittest discover -s tests
 node --test
-python check_js.py
-python -m venv .venv
-# Windows: .venv/Scripts/python; Linux/macOS: .venv/bin/python
-.venv/Scripts/python -m pip install -r requirements-training.txt
-.venv/Scripts/python scripts/verify_study.py
-.venv/Scripts/python scripts/test_verifier.py
-.venv/Scripts/python scripts/test_reproduction.py
-.venv/Scripts/python scripts/train.py --output runtime/reproduced
-.venv/Scripts/python scripts/check_reproduction.py runtime/reproduced
+pip install -r requirements-training.txt && python scripts/verify_study.py
 ```
 
-37 Python tests include 21 retained legacy checks and 16 study/HTTP checks. Seven additional scientific-verifier mutation tests reject rehashed inconsistent artifacts and missing inventories. Five retained Node tests cover legacy file-import behaviour. CI is configured to run core checks on Linux/Windows, retrain and independently reconcile the study, and run Chromium regression/capture with Playwright 1.58.0 on Ubuntu 24.04. Browser CI saves actual screenshots, downloads and WebM recording as workflow artifacts; its execution status is separate from local browser review. [Runbook](docs/RUNBOOK.md).
+## Licences
 
-## Scope
-
-This is a local research workbench, not a production classifier, deployment platform or agricultural certification. Original code uses [MIT](LICENSE); the UCI data and derived measurement records retain [CC BY 4.0](dataset/raw/CC-BY-4.0.txt), attributed to Murat Koklu and Ilker Ali Ozkan. [Provenance](docs/PROVENANCE.md) · [Architecture and trust boundaries](docs/ARCHITECTURE.md).
-
-The retained legacy package name is `portfolio`. Its original extraction came from [Portfolio Lab](https://github.com/Michaelhoang8/portfolio-lab) commit `ce14f2cf297c6dfbd5895b9138626b7e69530ec0`; the existing repository history is preserved and has not been backdated.
+Code: [MIT](LICENSE). Beans: Murat Koklu and Ilker Ali Ozkan, [Dry Bean Dataset](https://doi.org/10.24432/C50S4B), UCI, [CC BY 4.0](dataset/raw/CC-BY-4.0.txt). Homes: public domain (CC0). Lettering: Corben and Onest, SIL Open Font License (in `beans/fonts`).

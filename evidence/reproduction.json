@@ -1,9 +1,0 @@
-{
-  "verified_at": "2026-11-29T19:30:45.249177+00:00",
-  "passed": true,
-  "records": 13543,
-  "probability_max_absolute_difference": 0.0,
-  "probability_tolerance": 1e-05,
-  "metric_tolerance": 2e-06,
-  "scope": "Actual fresh-process training; source/splits/labels/predicted classes exact. Floating BLAS/optimizer differences allowed within stated tolerances; artifact timestamps/timings are not byte-reproducible."
-}

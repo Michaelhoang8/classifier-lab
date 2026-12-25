@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spill the beans</title>
+<meta name="description" content="A computer sorts 2,035 real beans into seven kinds. Decide how sure it has to be before it stops asking for help.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23137a42'/%3E%3Cpath d='M6 14c0-7 6-9 11-8 6 1 10 6 9 12-1 5-6 8-9 6-3-3-1-5-5-6-3 0-6 0-6-4z' fill='%23fff3cf'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Corben;src:url(data:font/woff2;base64,@@FAT@@) format("woff2");font-weight:700}
+@font-face{font-family:Onest;src:url(data:font/woff2;base64,@@TEXT@@) format("woff2");font-weight:500}
+@font-face{font-family:Onest;src:url(data:font/woff2;base64,@@BOLD@@) format("woff2");font-weight:700}
+:root{--green:#137a42;--deep:#0b4a29;--ink:#123321;--pale:#e3f3da;--milk:#fff8e4;--red:#cf2f22;--sun:#f7bd24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pale);color:var(--ink);font:500 18px/1.55 Onest,sans-serif}
+h1,h2{font-family:Corben,serif;font-weight:700;line-height:1.12;margin:0}
+h2{font-size:clamp(29px,3.9vw,48px);margin-bottom:.4em;color:var(--deep)}
+p{margin:0 0 .8em;max-width:62ch}
+a{color:var(--green);font-weight:700}
+:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+.wide{max-width:1140px;margin:0 auto;padding:0 28px}
+header{background:var(--green);color:#fff;position:relative;overflow:hidden}
+header canvas{position:absolute;inset:0;width:100%;height:100%}
+header .wide{position:relative;padding-top:54px;padding-bottom:60px}
+h1{font-size:clamp(50px,9vw,122px);max-width:8ch}
+.lede{font-size:clamp(20px,2.1vw,24px);line-height:1.45;max-width:36ch;margin:22px 0 0}
+section{padding-top:64px}
+.set{background:var(--milk);border-radius:26px;padding:22px 28px 18px;margin:22px 0}
+label{font-weight:700;display:block}
+input[type=range]{width:100%;height:42px;margin:0;accent-color:var(--red)}
+.ends{display:flex;justify-content:space-between;font-size:16px}
+.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tally div{background:#fff;border-radius:22px;padding:18px 22px 14px;line-height:1.35}
+.tally b{display:block;font:700 clamp(36px,4.6vw,54px)/1.2 Corben}
+.tally .bad b{color:var(--red)}
+#piles{display:block;width:100%;height:470px;margin-top:20px}
+.key{display:flex;gap:26px;flex-wrap:wrap;font-weight:700}.key span{display:inline-flex;gap:9px;align-items:center}.key i{width:22px;height:14px;border-radius:9px;background:#fff;border:2px solid #0003}.key .x{background:#2b0b08;border-color:#2b0b08}
+.turn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:20px;align-items:stretch}
+.packet{border:0;font:inherit;color:#fff;background:var(--c);border-radius:14px;padding:18px 18px 22px;cursor:pointer;text-align:center;position:relative}
+.packet::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;border-radius:14px 14px 0 0;background:repeating-linear-gradient(90deg,#fff5 0 8px,transparent 8px 16px)}
+.packet b{font:700 31px/1.2 Corben;display:block;margin-top:10px}
+.packet canvas,.mid canvas{width:100%;height:210px;display:block;margin-top:8px}
+.packet span{font-weight:700}
+.packet:not(:disabled):hover{filter:brightness(1.07)}.packet:disabled{cursor:default}
+.packet.right{outline:8px solid var(--sun);outline-offset:-2px}.packet.wrong{filter:saturate(.25)}
+.mid{background:#fff;border-radius:14px;padding:18px;text-align:center}
+.mid b{font:700 25px/1.25 Corben;display:block;margin-top:8px}
+.go{font:700 20px/1.1 Onest;background:var(--red);color:#fff;border:0;border-radius:40px;padding:15px 26px 16px;cursor:pointer}
+.row{display:flex;gap:20px;align-items:center;margin-top:18px;min-height:56px;flex-wrap:wrap;font-weight:700;font-size:20px}
+footer{background:var(--deep);color:#e3f3da;margin-top:84px;padding:42px 0 48px;font-size:17px}footer h2{color:var(--sun);font-size:30px}footer a{color:var(--sun)}footer p{max-width:84ch}
+@media(max-width:760px){.wide{padding:0 14px}header .wide{padding-top:34px;padding-bottom:40px}.set{padding:18px}.tally{gap:8px}.tally div{padding:12px 12px 8px;font-size:15.5px;border-radius:16px}.tally b{font-size:29px}.turn{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mid{grid-column:1/-1;grid-row:1}.packet{padding:14px 8px 16px}.packet b{font-size:23px}.packet canvas,.mid canvas{height:140px}section{padding-top:48px}#piles{height:520px}}
+</style>
+</head>
+<body>
+<header><canvas id="spill" aria-hidden="true"></canvas><div class="wide"><h1>Spill the beans</h1><p class="lede">A computer sorts @@COUNT@@ real beans into seven kinds by their shape. It gets @@WRONG@@ wrong. What if it asked for help when it wasn't sure?</p></div></header>
+<main class="wide">
+  <section style="padding-top:48px">
+    <h2>How sure should it be?</h2>
+    <p>Move the slider. Any bean it's less sure about goes in the last pile, for a person to sort by hand.</p>
+    <div class="set"><label for="line">Decide alone only when it's at least <span id="lineSays"></span> sure</label><input type="range" id="line" min="0" max="99" step="1" value="0"><div class="ends"><span>always decide</span><span>nearly always ask</span></div></div>
+    <div class="tally" aria-live="polite"><div class="bad"><b id="wrong"></b>still in the wrong pile</div><div><b id="asked"></b>for a person to sort</div><div><b id="alone"></b>sorted with no help</div></div>
+    <canvas id="piles" role="img" aria-label="Every bean, in the pile the computer chose"></canvas>
+    <div class="key"><span><i></i>right pile</span><span><i class="x"></i>wrong pile</span></div>
+    <p style="margin-top:24px">At @@LINE@@% sure, a person looks at @@SHARE@@% of the beans and the mistakes drop from @@WRONG@@ to @@LEFT@@. That's @@FEWER@@% fewer, as long as the person gets theirs right. I set that line using different beans, then tried it on these.</p>
+  </section>
+  <section>
+    <h2>Your turn: the ones it couldn't decide</h2>
+    <p>The computer was torn between two kinds. Which is it? Everything's drawn to the same scale, and the packets show a typical bean of each kind.</p>
+    <div class="turn"><button class="packet" id="left" type="button"><b></b><canvas></canvas><span></span></button><div class="mid"><b>This bean</b><canvas id="this" role="img"></canvas><span id="size"></span></div><button class="packet" id="right" type="button"><b></b><canvas></canvas><span></span></button></div>
+    <div class="row"><button class="go" id="next" type="button" hidden>Next bean</button><span id="say" aria-live="polite">Pick a packet.</span></div>
+  </section>
+  <section>
+    <h2>It knows what it doesn't know</h2>
+    <p>Nearly half the mistakes, @@MIX@@ of @@WRONG@@, are Dermason and Sira beans swapped for each other. They're almost the same shape, and Sira is only a little bigger. When the computer is unsure, the right answer is one of its top two guesses @@TOPTWO@@% of the time, so the person only has to choose between two packets.</p>
+    <p>The same idea works for sorting mail, reading forms or checking invoices. The question isn't only how often the computer is right. It's whether it can tell you when it might not be.</p>
+  </section>
+</main>
+<footer><div class="wide">
+  <h2>Good to know</h2>
+  <p>These @@COUNT@@ beans were kept aside and never used to teach the computer. It learned from 8,124 others. It only sees measurements such as length, width and roundness, not a photo.</p>
+  <p>The bean shapes here are drawn from each bean's measured length and width. The dent and the colours are mine. I don't know how often a person would get the hard ones right. You can find out above.</p>
+  <p>“Sure” is the computer's own estimate. On these beans it runs close to the truth, and <a href="https://github.com/Michaelhoang8/classifier-lab/blob/main/docs/METHOD.md">the study</a> shows how close.</p>
+  <p>Beans: Murat Koklu and Ilker Ali Ozkan, <a href="https://doi.org/10.24432/C50S4B">Dry Bean Dataset</a>, UCI Machine Learning Repository, CC BY 4.0.</p>
+</div></footer>
+<script>
+const CSV = @@BEANS@@;
+@@CODE@@
+</script>
+</body>
+</html>
