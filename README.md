@@ -68,7 +68,7 @@ With one flat rate, the cheapest tenth of homes is valued 19% too high and the d
 
 ## Checking it
 
-- 44 Python tests and 17 JavaScript tests, on Linux and Windows.
+- 44 Python tests and 11 JavaScript tests, on Linux and Windows.
 - `scripts/verify_study.py` works the whole bean study out again with SciPy and scikit-learn, sharing none of this project's code. CI also retrains it from scratch and compares.
 - A browser plays the bean page at computer and phone size, and clicks through the full sorter.
 
